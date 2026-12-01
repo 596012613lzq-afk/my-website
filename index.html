@@ -438,7 +438,12 @@ body{
   <!-- ===== 博客 ===== -->
   <section class="section" id="blog">
     <h2>📝 我的博客</h2>
-    <p class="hint">写在本机的就是草稿箱，只存这台电脑的浏览器里。</p>
+    <div class="card" style="margin-bottom:18px">
+      <h3 style="margin:0 0 8px;font-size:16px">📖 公开博客（所有人都能看）</h3>
+      <p class="hint" style="margin:0 0 12px">文章放在仓库里，谁打开链接都能读，也能被搜索引擎收录。</p>
+      <a class="btn" href="/blog/" style="text-decoration:none">进入博客列表 →</a>
+    </div>
+    <p class="hint">下面这个是草稿箱，写在本机的就只存在这台电脑的浏览器里，别人看不到。</p>
     <input type="text" class="input" id="blogTitle" placeholder="文章标题…" style="margin-bottom:10px">
     <textarea class="textarea" id="blogContent" placeholder="写点什么…" style="height:110px;margin-bottom:10px"></textarea>
     <div class="row">
