@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>文章 · 老头的小站</title>
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<style>
+:root{
+  --bg:#0a0e17; --card:#141d30; --text:#e6edf7; --muted:#8fa3bf;
+  --accent:#00d4ff; --border:rgba(255,255,255,.08); --code-bg:#0d1524;
+}
+@media (prefers-color-scheme: light){
+  :root{ --bg:#f5f7fb; --card:#ffffff; --text:#16202f; --muted:#5b6b82;
+         --border:rgba(0,0,0,.08); --code-bg:#f0f4fa; }
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+  line-height:1.85;-webkit-font-smoothing:antialiased}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:760px;margin:0 auto;padding:32px 20px 60px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:26px;font-size:14px}
+.brand{font-size:18px;font-weight:700}
+.brand span{color:var(--accent)}
+h1{font-size:27px;line-height:1.4;margin:0 0 10px}
+.meta{color:var(--muted);font-size:13px;margin-bottom:26px;display:flex;gap:12px;flex-wrap:wrap}
+.tag{background:rgba(0,212,255,.12);color:var(--accent);border-radius:999px;padding:1px 9px}
+article{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:26px 24px}
+article h2{font-size:20px;margin:28px 0 10px}
+article h3{font-size:17px;margin:22px 0 8px}
+article p{margin:0 0 14px}
+article ul,article ol{margin:0 0 14px;padding-left:22px}
+article li{margin:4px 0}
+article img{max-width:100%;border-radius:10px}
+article blockquote{margin:0 0 14px;padding:8px 14px;border-left:3px solid var(--accent);
+  background:rgba(0,212,255,.06);color:var(--muted);border-radius:0 8px 8px 0}
+article code{background:var(--code-bg);border:1px solid var(--border);border-radius:6px;
+  padding:1px 6px;font-size:.92em;font-family:ui-monospace,SFMono-Regular,Consolas,monospace}
+article pre{background:var(--code-bg);border:1px solid var(--border);border-radius:10px;
+  padding:14px 16px;overflow:auto;margin:0 0 16px}
+article pre code{background:none;border:0;padding:0;font-size:13px;line-height:1.6}
+article table{border-collapse:collapse;width:100%;margin:0 0 16px;font-size:14px}
+article th,article td{border:1px solid var(--border);padding:8px 10px;text-align:left}
+article hr{border:0;border-top:1px solid var(--border);margin:26px 0}
+.status{color:var(--muted);text-align:center;padding:40px 0}
+footer{margin-top:40px;padding-top:18px;border-top:1px solid var(--border);
+  color:var(--muted);font-size:13px;text-align:center}
+footer a{color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div class="brand">老头<span>的小站</span></div>
+    <a href="/blog/">← 全部文章</a>
+  </div>
+
+  <h1 id="title">加载中…</h1>
+  <div class="meta" id="meta"></div>
+
+  <article id="content">
+    <div class="status">正在读取文章…</div>
+  </article>
+
+  <footer><a href="/">回主页</a> · © 2026 老头的小站</footer>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/marked@12/marked.min.js"
+        onerror="document.getElementById('content').innerHTML='<div class=&quot;status&quot;>渲染库没加载出来，下面是纯文本原文。</div>'"></script>
+<script>
+(function(){
+  var params = new URLSearchParams(location.search);
+  var slug = (params.get('p') || '').replace(/[^a-zA-Z0-9_\-\u4e00-\u9fa5]/g, '');
+  var titleEl = document.getElementById('title');
+  var metaEl  = document.getElementById('meta');
+  var box     = document.getElementById('content');
+
+  function esc(s){ return String(s).replace(/[&<>"]/g, function(c){
+    return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+
+  if(!slug){
+    titleEl.textContent = '没找到文章';
+    box.innerHTML = '<div class="status">地址里缺少文章参数，<a href="/blog/">回博客列表</a>。</div>';
+    return;
+  }
+
+  var info = {title:slug, date:'', tag:''};
+  fetch('/blog/posts.json?t=' + Date.now(), {cache:'no-store'})
+    .then(function(r){ return r.ok ? r.json() : []; })
+    .then(function(list){
+      (list||[]).forEach(function(p){ if(p.slug === slug) info = p; });
+    })
+    .catch(function(){})
+    .then(function(){
+      titleEl.textContent = info.title || slug;
+      document.title = (info.title || slug) + ' · 老头的小站';
+      metaEl.innerHTML = (info.date ? '<span>🗓 ' + esc(info.date) + '</span>' : '')
+        + (info.tag ? '<span class="tag">' + esc(info.tag) + '</span>' : '');
+
+      return fetch('/blog/posts/' + encodeURIComponent(slug) + '.md?t=' + Date.now(), {cache:'no-store'});
+    })
+    .then(function(r){
+      if(!r.ok) throw new Error('文章不存在（' + r.status + '）');
+      return r.text();
+    })
+    .then(function(md){
+      if(window.marked && typeof marked.parse === 'function'){
+        box.innerHTML = marked.parse(md);
+        box.querySelectorAll('a').forEach(function(a){
+          if(/^https?:/i.test(a.href)){ a.target = '_blank'; a.rel = 'noopener'; }
+        });
+      } else {
+        box.innerHTML = '<pre style="white-space:pre-wrap">' + esc(md) + '</pre>';
+      }
+    })
+    .catch(function(err){
+      titleEl.textContent = '没找到这篇文章';
+      box.innerHTML = '<div class="status">' + esc(err.message) + '<br>可能是链接过期了，<a href="/blog/">回博客列表</a>看看。</div>';
+    });
+})();
+</script>
+</body>
+</html>
