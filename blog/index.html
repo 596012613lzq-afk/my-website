@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>博客 · 老头的小站</title>
+<meta name="description" content="老头的小站博客，记录生活、折腾和瞎捣鼓的日常。">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<style>
+:root{
+  --bg:#0a0e17; --bg-soft:#121a2b; --card:#141d30; --text:#e6edf7; --muted:#8fa3bf;
+  --accent:#00d4ff; --border:rgba(255,255,255,.08); --shadow:0 8px 30px rgba(0,0,0,.35);
+}
+@media (prefers-color-scheme: light){
+  :root{ --bg:#f5f7fb; --bg-soft:#eaeef7; --card:#ffffff; --text:#16202f; --muted:#5b6b82;
+         --border:rgba(0,0,0,.08); --shadow:0 8px 24px rgba(20,40,80,.08); }
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+  line-height:1.75;-webkit-font-smoothing:antialiased}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:820px;margin:0 auto;padding:32px 20px 60px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:28px;flex-wrap:wrap}
+.brand{font-size:20px;font-weight:700;letter-spacing:.5px}
+.brand span{color:var(--accent)}
+.top-nav{display:flex;gap:16px;font-size:14px;color:var(--muted)}
+.top-nav a{color:var(--muted)}
+h1{font-size:26px;margin:0 0 6px}
+.sub{color:var(--muted);font-size:14px;margin:0 0 26px}
+.list{display:flex;flex-direction:column;gap:14px}
+.item{display:block;background:var(--card);border:1px solid var(--border);border-radius:14px;
+  padding:18px 20px;transition:.18s;box-shadow:var(--shadow)}
+.item:hover{transform:translateY(-2px);border-color:rgba(0,212,255,.35);text-decoration:none}
+.item h2{font-size:17px;margin:0 0 6px;color:var(--text);font-weight:600}
+.item p{margin:0;color:var(--muted);font-size:14px}
+.meta{margin-top:10px;font-size:12px;color:var(--muted);display:flex;gap:12px;flex-wrap:wrap}
+.tag{background:rgba(0,212,255,.12);color:var(--accent);border-radius:999px;padding:1px 9px}
+.empty{color:var(--muted);text-align:center;padding:48px 0}
+footer{margin-top:44px;padding-top:18px;border-top:1px solid var(--border);
+  color:var(--muted);font-size:13px;text-align:center}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div class="brand">老头<span>的小站</span></div>
+    <div class="top-nav">
+      <a href="/">← 回主页</a>
+      <a href="https://github.com/596012613lzq-afk/my-website" target="_blank" rel="noopener">源码</a>
+    </div>
+  </div>
+
+  <h1>📝 博客</h1>
+  <p class="sub">记录生活、折腾和各种瞎捣鼓。文章都放在仓库里，打开就能看。</p>
+
+  <div class="list" id="list">
+    <div class="empty">加载中…</div>
+  </div>
+
+  <footer>© 2026 老头的小站 · 用 ❤️ 自己捣鼓的</footer>
+</div>
+
+<script>
+(function(){
+  var box = document.getElementById('list');
+  function esc(s){ return String(s).replace(/[&<>"]/g, function(c){
+    return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+
+  fetch('/blog/posts.json?t=' + Date.now(), {cache:'no-store'})
+    .then(function(r){ if(!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+    .then(function(posts){
+      if(!Array.isArray(posts) || !posts.length){
+        box.innerHTML = '<div class="empty">还没有文章。在 blog/posts/ 里放一个 .md，再登记到 posts.json 就会出现。</div>';
+        return;
+      }
+      posts.sort(function(a,b){ return (b.date||'').localeCompare(a.date||''); });
+      box.innerHTML = posts.map(function(p){
+        var href = '/blog/post.html?p=' + encodeURIComponent(p.slug);
+        return '<a class="item" href="' + href + '">'
+          + '<h2>' + esc(p.title || p.slug) + '</h2>'
+          + (p.summary ? '<p>' + esc(p.summary) + '</p>' : '')
+          + '<div class="meta">'
+          + (p.date ? '<span>🗓 ' + esc(p.date) + '</span>' : '')
+          + (p.tag ? '<span class="tag">' + esc(p.tag) + '</span>' : '')
+          + '</div></a>';
+      }).join('');
+    })
+    .catch(function(err){
+      box.innerHTML = '<div class="empty">文章列表加载失败（' + esc(err.message) + '）。刷新试试。</div>';
+    });
+})();
+</script>
+</body>
+</html>
