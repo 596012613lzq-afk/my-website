@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>文章 · 老头的小站</title>
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://laotou.is-a.dev/blog/" id="canonicalLink">
 <style>
 :root{
   --bg:#0a0e17; --card:#141d30; --text:#e6edf7; --muted:#8fa3bf;
@@ -87,6 +88,8 @@ footer a{color:var(--muted)}
   }
 
   var info = {title:slug, date:'', tag:''};
+  var canonical = document.getElementById('canonicalLink');
+  if(canonical){ canonical.href = 'https://laotou.is-a.dev/blog/post.html?p=' + encodeURIComponent(slug); }
   fetch('/blog/posts.json?t=' + Date.now(), {cache:'no-store'})
     .then(function(r){ return r.ok ? r.json() : []; })
     .then(function(list){
