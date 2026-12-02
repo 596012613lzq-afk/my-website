@@ -6,7 +6,15 @@
 <title>博客 · 老头的小站</title>
 <meta name="description" content="老头的小站博客，记录生活、折腾和瞎捣鼓的日常。">
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/avatar.jpg">
 <link rel="canonical" href="https://laotou.is-a.dev/blog/">
+<link rel="alternate" type="application/rss+xml" title="老头的小站 · 博客" href="https://laotou.is-a.dev/rss.xml">
+<meta property="og:type" content="website">
+<meta property="og:title" content="博客 · 老头的小站">
+<meta property="og:description" content="记录生活、折腾和瞎捣鼓的日常。">
+<meta property="og:image" content="https://laotou.is-a.dev/og-image.png">
+<meta property="og:url" content="https://laotou.is-a.dev/blog/">
+<meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -14,17 +22,24 @@
   "name": "老头的小站 · 博客",
   "url": "https://laotou.is-a.dev/blog/",
   "inLanguage": "zh-CN",
-  "publisher": { "@type": "Person", "name": "老头", "url": "https://laotou.is-a.dev/" }
+  "publisher": { "@type": "Person", "name": "老头", "url": "https://laotou.is-a.dev/" },
+  "potentialAction": {
+    "@type": "SearchAction",
+    "target": "https://laotou.is-a.dev/blog/?q={search_term_string}",
+    "query-input": "required name=search_term_string"
+  }
 }
 </script>
 <style>
 :root{
   --bg:#0a0e17; --bg-soft:#121a2b; --card:#141d30; --text:#e6edf7; --muted:#8fa3bf;
   --accent:#00d4ff; --border:rgba(255,255,255,.08); --shadow:0 8px 30px rgba(0,0,0,.35);
+  --input:#0d1524;
 }
 @media (prefers-color-scheme: light){
   :root{ --bg:#f5f7fb; --bg-soft:#eaeef7; --card:#ffffff; --text:#16202f; --muted:#5b6b82;
-         --border:rgba(0,0,0,.08); --shadow:0 8px 24px rgba(20,40,80,.08); }
+         --accent:#0b7fd4; --border:rgba(0,0,0,.08); --shadow:0 8px 24px rgba(20,40,80,.08);
+         --input:#ffffff; }
 }
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--text);
@@ -32,14 +47,28 @@ body{margin:0;background:var(--bg);color:var(--text);
   line-height:1.75;-webkit-font-smoothing:antialiased}
 a{color:var(--accent);text-decoration:none}
 a:hover{text-decoration:underline}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
 .wrap{max-width:820px;margin:0 auto;padding:32px 20px 60px}
 .top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:28px;flex-wrap:wrap}
 .brand{font-size:20px;font-weight:700;letter-spacing:.5px}
 .brand span{color:var(--accent)}
-.top-nav{display:flex;gap:16px;font-size:14px;color:var(--muted)}
+.top-nav{display:flex;gap:16px;font-size:14px;color:var(--muted);flex-wrap:wrap}
 .top-nav a{color:var(--muted)}
 h1{font-size:26px;margin:0 0 6px}
-.sub{color:var(--muted);font-size:14px;margin:0 0 26px}
+.sub{color:var(--muted);font-size:14px;margin:0 0 22px}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.search{flex:1;min-width:200px;position:relative}
+.search input{width:100%;padding:10px 12px 10px 34px;border-radius:10px;border:1px solid var(--border);
+  background:var(--input);color:var(--text);font-size:14px;font-family:inherit}
+.search span{position:absolute;left:11px;top:9px;color:var(--muted);font-size:14px;pointer-events:none}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
+.chip{border:1px solid var(--border);background:transparent;color:var(--muted);border-radius:999px;
+  padding:4px 12px;font-size:13px;cursor:pointer;font-family:inherit}
+.chip:hover{border-color:rgba(0,212,255,.35);color:var(--text)}
+.chip[aria-pressed="true"]{background:rgba(0,212,255,.14);border-color:rgba(0,212,255,.45);color:var(--accent)}
+.count{color:var(--muted);font-size:13px;margin-bottom:14px}
+.year{font-size:13px;color:var(--muted);letter-spacing:.1em;margin:26px 0 12px;padding-bottom:6px;
+  border-bottom:1px solid var(--border)}
 .list{display:flex;flex-direction:column;gap:14px}
 .item{display:block;background:var(--card);border:1px solid var(--border);border-radius:14px;
   padding:18px 20px;transition:.18s;box-shadow:var(--shadow)}
@@ -50,7 +79,9 @@ h1{font-size:26px;margin:0 0 6px}
 .tag{background:rgba(0,212,255,.12);color:var(--accent);border-radius:999px;padding:1px 9px}
 .empty{color:var(--muted);text-align:center;padding:48px 0}
 footer{margin-top:44px;padding-top:18px;border-top:1px solid var(--border);
-  color:var(--muted);font-size:13px;text-align:center}
+  color:var(--muted);font-size:13px;text-align:center;line-height:1.9}
+footer a{color:var(--muted)}
+@media (prefers-reduced-motion: reduce){*{animation-duration:.001ms!important;transition-duration:.001ms!important}}
 </style>
 </head>
 <body>
@@ -59,44 +90,113 @@ footer{margin-top:44px;padding-top:18px;border-top:1px solid var(--border);
     <div class="brand">老头<span>的小站</span></div>
     <div class="top-nav">
       <a href="/">← 回主页</a>
+      <a href="/rss.xml">RSS 订阅</a>
       <a href="https://github.com/596012613lzq-afk/my-website" target="_blank" rel="noopener">源码</a>
     </div>
   </div>
 
   <h1>📝 博客</h1>
-  <p class="sub">记录生活、折腾和各种瞎捣鼓。文章都放在仓库里，打开就能看。</p>
+  <p class="sub">记录生活、折腾和各种瞎捣鼓。文章都在仓库里，打开就能看。</p>
 
+  <div class="toolbar">
+    <div class="search">
+      <span aria-hidden="true">🔍</span>
+      <input id="q" type="search" placeholder="搜索标题、摘要或标签…" aria-label="搜索文章" autocomplete="off">
+    </div>
+  </div>
+  <div class="chips" id="chips" role="group" aria-label="按标签筛选"></div>
+
+  <p class="count" id="count" aria-live="polite"></p>
   <div class="list" id="list">
     <div class="empty">加载中…</div>
   </div>
 
-  <footer>© 2026 老头的小站 · 用 ❤️ 自己捣鼓的</footer>
+  <footer>
+    © 2026 老头的小站 · 用 ❤️ 自己捣鼓的<br>
+    本站内容为个人原创记录，转载请注明出处；站内跳转的第三方资源与本站无关。
+  </footer>
 </div>
 
 <script>
 (function(){
   var box = document.getElementById('list');
+  var chips = document.getElementById('chips');
+  var countEl = document.getElementById('count');
+  var qInput = document.getElementById('q');
+  var all = [], activeTag = '全部';
+
   function esc(s){ return String(s).replace(/[&<>"]/g, function(c){
     return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+
+  function groupByYear(posts){
+    var map = {}, order = [];
+    posts.forEach(function(p){
+      var y = (p.date || '').slice(0,4) || '未标注日期';
+      if(!map[y]){ map[y] = []; order.push(y); }
+      map[y].push(p);
+    });
+    return order.map(function(y){ return { year: y, items: map[y] }; });
+  }
+
+  function card(p){
+    return '<a class="item" href="/blog/' + encodeURIComponent(p.slug) + '/">'
+      + '<h2>' + esc(p.title || p.slug) + '</h2>'
+      + (p.summary ? '<p>' + esc(p.summary) + '</p>' : '')
+      + '<div class="meta">'
+      + (p.date ? '<span>🗓 ' + esc(p.date) + '</span>' : '')
+      + (p.tag ? '<span class="tag">' + esc(p.tag) + '</span>' : '')
+      + '</div></a>';
+  }
+
+  function render(){
+    var kw = (qInput.value || '').trim().toLowerCase();
+    var list = all.filter(function(p){
+      if(activeTag !== '全部' && (p.tag || '') !== activeTag) return false;
+      if(!kw) return true;
+      return ((p.title||'') + ' ' + (p.summary||'') + ' ' + (p.tag||'')).toLowerCase().indexOf(kw) > -1;
+    });
+
+    countEl.textContent = list.length ? ('共 ' + list.length + ' 篇') : '';
+
+    if(!list.length){
+      box.innerHTML = '<div class="empty">' + (all.length ? '没有匹配的文章，换个词试试。' : '还没有文章。') + '</div>';
+      return;
+    }
+    box.innerHTML = groupByYear(list).map(function(g){
+      return '<div class="year">' + esc(g.year) + ' 年</div>' + g.items.map(card).join('');
+    }).join('');
+  }
+
+  qInput.addEventListener('input', render);
 
   fetch('/blog/posts.json?t=' + Date.now(), {cache:'no-store'})
     .then(function(r){ if(!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
     .then(function(posts){
-      if(!Array.isArray(posts) || !posts.length){
+      all = (Array.isArray(posts) ? posts : []).sort(function(a,b){
+        return (b.date||'').localeCompare(a.date||'');
+      });
+      if(!all.length){
         box.innerHTML = '<div class="empty">还没有文章。在 blog/posts/ 里放一个 .md，再登记到 posts.json 就会出现。</div>';
         return;
       }
-      posts.sort(function(a,b){ return (b.date||'').localeCompare(a.date||''); });
-      box.innerHTML = posts.map(function(p){
-        var href = '/blog/post.html?p=' + encodeURIComponent(p.slug);
-        return '<a class="item" href="' + href + '">'
-          + '<h2>' + esc(p.title || p.slug) + '</h2>'
-          + (p.summary ? '<p>' + esc(p.summary) + '</p>' : '')
-          + '<div class="meta">'
-          + (p.date ? '<span>🗓 ' + esc(p.date) + '</span>' : '')
-          + (p.tag ? '<span class="tag">' + esc(p.tag) + '</span>' : '')
-          + '</div></a>';
+      var tags = ['全部'];
+      all.forEach(function(p){ if(p.tag && tags.indexOf(p.tag) < 0) tags.push(p.tag); });
+      chips.innerHTML = tags.map(function(t){
+        return '<button class="chip" aria-pressed="' + (t === '全部') + '" data-tag="' + esc(t) + '">' + esc(t) + '</button>';
       }).join('');
+      chips.addEventListener('click', function(e){
+        var b = e.target.closest('.chip');
+        if(!b) return;
+        activeTag = b.getAttribute('data-tag');
+        Array.prototype.forEach.call(chips.children, function(c){
+          c.setAttribute('aria-pressed', String(c === b));
+        });
+        render();
+      });
+
+      var q = new URLSearchParams(location.search).get('q');
+      if(q){ qInput.value = q; }
+      render();
     })
     .catch(function(err){
       box.innerHTML = '<div class="empty">文章列表加载失败（' + esc(err.message) + '）。刷新试试。</div>';
