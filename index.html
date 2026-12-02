@@ -9,9 +9,13 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="老头的小站">
 <meta property="og:description" content="我的个人主页，记录生活、爱好和瞎捣鼓的日常。">
-<meta property="og:image" content="https://laotou.is-a.dev/avatar.jpg">
+<meta property="og:image" content="https://laotou.is-a.dev/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="老头的小站 —— laotou.is-a.dev">
 <meta property="og:url" content="https://laotou.is-a.dev/">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" type="application/rss+xml" title="老头的小站 · 博客" href="https://laotou.is-a.dev/rss.xml">
 <link rel="canonical" href="https://laotou.is-a.dev/">
 <script type="application/ld+json">
 {
@@ -215,9 +219,36 @@ body{
   .nav-links a{font-size:15px}
   .hero{padding:48px 22px}
 }
+@media(max-width:400px){
+  .main{padding:24px 14px}
+  .hero{padding:38px 16px}
+  .hero .avatar{width:96px;height:96px}
+  .hero h1{font-size:27px;letter-spacing:0}
+  .hero .tagline{font-size:15px}
+  .btn-hero{padding:12px 22px;font-size:14px}
+  .hero-actions{gap:10px}
+  .section{padding:22px 16px}
+  .info-item{padding:8px 12px;font-size:13px}
+}
+/* ===== 无障碍 ===== */
+.skip-link{
+  position:absolute;left:-9999px;top:0;z-index:9999;
+  background:var(--accent);color:var(--accent-ink);
+  padding:10px 16px;border-radius:0 0 10px 0;font-size:14px;
+  text-decoration:none;font-weight:600;
+}
+.skip-link:focus{left:0}
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible,.btn:focus-visible{
+  outline:2px solid var(--accent);outline-offset:3px;border-radius:6px;
+}
+@media(prefers-reduced-motion:reduce){
+  *{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
+  html{scroll-behavior:auto!important}
+}
 </style>
 </head>
 <body>
+<a class="skip-link" href="#main">跳到主要内容</a>
 <!-- ===== 导航 ===== -->
 <nav class="navbar">
   <div class="nav-container">
@@ -239,7 +270,7 @@ body{
   </div>
 </nav>
 
-<div class="main">
+<div class="main" id="main">
   <!-- ===== 首屏 ===== -->
   <section class="hero" id="home">
     <div id="starField"></div>
@@ -284,6 +315,7 @@ body{
       <h2>最近在干嘛</h2>
       <p id="randomLine">点一下看看今天的状态 👇</p>
       <button class="btn" style="margin-top:12px" onclick="rollStatus()">摇一句</button>
+      <div id="latestPosts" style="margin-top:16px;font-size:13.5px"></div>
     </div>
     <div class="card card-wide" id="music">
       <h2>🎵 音乐 · 网易云歌单</h2>
@@ -452,8 +484,11 @@ body{
     <h2>📝 我的博客</h2>
     <div class="card" style="margin-bottom:18px">
       <h3 style="margin:0 0 8px;font-size:16px">📖 公开博客（所有人都能看）</h3>
-      <p class="hint" style="margin:0 0 12px">文章放在仓库里，谁打开链接都能读，也能被搜索引擎收录。</p>
-      <a class="btn" href="/blog/" style="text-decoration:none">进入博客列表 →</a>
+      <p class="hint" style="margin:0 0 12px">文章放在仓库里，谁打开链接都能读，也能被搜索引擎收录。列表页可以搜索、按标签筛、按年份翻。</p>
+      <div class="row" style="flex-wrap:wrap">
+        <a class="btn" href="/blog/" style="text-decoration:none">进入博客列表 →</a>
+        <a class="btn" href="/rss.xml" style="text-decoration:none;background:var(--bg-soft);color:var(--text);border:1px solid var(--border)">RSS 订阅</a>
+      </div>
     </div>
     <p class="hint">下面这个是草稿箱，写在本机的就只存在这台电脑的浏览器里，别人看不到。</p>
     <input type="text" class="input" id="blogTitle" placeholder="文章标题…" style="margin-bottom:10px">
@@ -488,7 +523,12 @@ body{
 </div>
 
 <footer class="footer">
-  © 2026 老头的小站 · 用 ❤️ 自己捣鼓的
+  <div>© 2026 老头的小站 · 用 ❤️ 自己捣鼓的</div>
+  <div style="margin-top:10px;line-height:1.9;font-size:12.5px;max-width:720px;margin-left:auto;margin-right:auto">
+    本站除特别注明外，内容均为本人原创，欢迎转载但请注明作者与原文链接。<br>
+    站内跳转的第三方链接、影视资源与本站无关，本站不存储、不提供任何影像文件，请自行判断合法性。<br>
+    <a href="/rss.xml">RSS</a> · <a href="/blog/">博客</a> · <a href="/sitemap.xml">站点地图</a> · <a href="https://github.com/596012613lzq-afk/my-website" target="_blank" rel="noopener">源码</a>
+  </div>
 </footer>
 
 <!-- ===== 浮动控件 ===== -->
@@ -874,16 +914,27 @@ function renderMessages(){
 function delMessage(i){const l=getStore('messages');l.splice(i,1);setStore('messages',l);renderMessages();}
 renderMessages();
 
-/* ===== 导出 ===== */
-function exportData(){
-  const data={blogs:getStore('blogs'),diaries:getStore('diaries'),messages:getStore('messages'),todos:getStore('todos')};
-  const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
-  const a=document.createElement('a');
-  a.href=URL.createObjectURL(blob);
-  a.download='老头的小站-备份-'+new Date().toISOString().slice(0,10)+'.json';
-  a.click();
-  URL.revokeObjectURL(a.href);
-}
+/* ===== 最近在干嘛：自动取最新文章 ===== */
+(function loadLatestPosts(){
+  const el = $('latestPosts');
+  if(!el) return;
+  fetch('/blog/posts.json?t='+Date.now(), {cache:'no-store'})
+    .then(r=>{ if(!r.ok) throw new Error('HTTP '+r.status); return r.json(); })
+    .then(posts=>{
+      const list=(Array.isArray(posts)?posts:[])
+        .filter(p=>p&&p.slug)
+        .sort((a,b)=>(b.date||'').localeCompare(a.date||''))
+        .slice(0,3);
+      if(!list.length){ el.innerHTML=''; return; }
+      el.innerHTML = '<div style="color:var(--text-dim);font-size:12px;letter-spacing:.08em;margin-bottom:8px">最新文章</div>'
+        + list.map(p=>'<div style="margin-bottom:7px;line-height:1.6">'
+            + '<a href="/blog/'+encodeURIComponent(p.slug)+'/" style="color:var(--accent)">'+esc(p.title||p.slug)+'</a>'
+            + (p.date?'<span style="color:var(--text-dim);font-size:12px"> · '+esc(p.date)+'</span>':'')
+            + '</div>').join('')
+        + '<a href="/blog/" style="display:inline-block;margin-top:6px;font-size:12.5px;color:var(--text-dim)">全部文章 →</a>';
+    })
+    .catch(()=>{ el.innerHTML=''; });
+})();
 </script>
 </body>
 </html>
