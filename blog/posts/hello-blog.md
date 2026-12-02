@@ -13,7 +13,10 @@
 ## 地址
 
 - 列表页：`https://laotou.is-a.dev/blog/`
-- 单篇：`https://laotou.is-a.dev/blog/post.html?p=文章名`
+- 单篇：`https://laotou.is-a.dev/blog/文章名/`
+- 订阅：`https://laotou.is-a.dev/rss.xml`
+
+列表页能直接搜标题和摘要，也能按标签、按年份翻。每篇文章右侧有目录，底部有上一篇下一篇。
 
 ## 接下来想写什么
 
