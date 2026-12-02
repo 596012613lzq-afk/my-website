@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>怎么写一篇新文章 · 老头的小站</title>
+<meta name="description" content="三步：建一个 Markdown 文件、在清单里登记、推上去。不会代码也能写。">
+<link rel="canonical" href="https://laotou.is-a.dev/blog/how-to-write/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="怎么写一篇新文章">
+<meta property="og:description" content="三步：建一个 Markdown 文件、在清单里登记、推上去。不会代码也能写。">
+<meta property="og:image" content="https://laotou.is-a.dev/og-image.png">
+<meta property="og:url" content="https://laotou.is-a.dev/blog/how-to-write/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" type="application/rss+xml" title="老头的小站 · 博客" href="https://laotou.is-a.dev/rss.xml">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/avatar.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"怎么写一篇新文章","description":"三步：建一个 Markdown 文件、在清单里登记、推上去。不会代码也能写。","datePublished":"2026-12-01","dateModified":"2026-12-01","inLanguage":"zh-CN","mainEntityOfPage":{"@type":"WebPage","@id":"https://laotou.is-a.dev/blog/how-to-write/"},"author":{"@type":"Person","name":"老头","url":"https://laotou.is-a.dev/"},"publisher":{"@type":"Person","name":"老头","url":"https://laotou.is-a.dev/"},"image":"https://laotou.is-a.dev/og-image.png","keywords":"折腾"}</script>
+<style>:root{--bg:#0a0e17;--card:#141d30;--text:#e6edf7;--muted:#8fa3bf;--accent:#00d4ff;--border:rgba(255,255,255,.08);--code-bg:#0d1524}
+@media (prefers-color-scheme:light){:root{--bg:#f5f7fb;--card:#fff;--text:#16202f;--muted:#5b6b82;--accent:#0b7fd4;--border:rgba(0,0,0,.08);--code-bg:#f0f4fa}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.85;-webkit-font-smoothing:antialiased}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1080px;margin:0 auto;padding:30px 20px 60px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:26px;font-size:14px;flex-wrap:wrap}
+.brand{font-size:18px;font-weight:700}
+.brand span{color:var(--accent)}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 240px;gap:34px;align-items:start}
+@media(max-width:860px){.layout{grid-template-columns:1fr}}
+h1{font-size:27px;line-height:1.45;margin:0 0 10px}
+.meta{color:var(--muted);font-size:13px;margin-bottom:24px;display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.tag{background:rgba(0,212,255,.12);color:var(--accent);border-radius:999px;padding:1px 9px}
+article{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:26px 24px}
+article h1,article h2{font-size:20px;margin:28px 0 10px}
+article h3{font-size:17px;margin:22px 0 8px}
+article h1:first-child{margin-top:0}
+article p{margin:0 0 14px}
+article ul,article ol{margin:0 0 14px;padding-left:22px}
+article li{margin:4px 0}
+article img{max-width:100%;height:auto;border-radius:10px}
+article blockquote{margin:0 0 14px;padding:8px 14px;border-left:3px solid var(--accent);background:rgba(0,212,255,.06);color:var(--muted);border-radius:0 8px 8px 0}
+article code{background:var(--code-bg);border:1px solid var(--border);border-radius:6px;padding:1px 6px;font-size:.92em;font-family:ui-monospace,SFMono-Regular,Consolas,monospace}
+article pre{background:var(--code-bg);border:1px solid var(--border);border-radius:10px;padding:14px 16px;overflow:auto;margin:0 0 16px}
+article pre code{background:none;border:0;padding:0;font-size:13px;line-height:1.6}
+article table{border-collapse:collapse;width:100%;margin:0 0 16px;font-size:14px}
+article th,article td{border:1px solid var(--border);padding:8px 10px;text-align:left}
+article hr{border:0;border-top:1px solid var(--border);margin:26px 0}
+.toc{position:sticky;top:24px;border:1px solid var(--border);border-radius:14px;padding:14px 16px;background:var(--card);font-size:13px}
+.toc h2{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 10px;font-weight:600}
+.toc ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.toc a{color:var(--muted)}
+.toc a:hover{color:var(--accent)}
+.toc .lv3{padding-left:12px;font-size:12.5px}
+@media(max-width:860px){.toc{position:static;margin-bottom:8px}}
+.pager{display:flex;justify-content:space-between;gap:14px;margin-top:26px;font-size:14px;flex-wrap:wrap}
+.pager a{display:block;flex:1;min-width:200px;border:1px solid var(--border);border-radius:12px;padding:12px 14px;background:var(--card);color:var(--text)}
+.pager a:hover{border-color:rgba(0,212,255,.35);text-decoration:none}
+.pager small{display:block;color:var(--muted);font-size:12px;margin-bottom:4px}
+.disclaimer{margin-top:30px;font-size:12.5px;color:var(--muted);line-height:1.8;border-top:1px solid var(--border);padding-top:16px}
+footer{margin-top:36px;padding-top:18px;border-top:1px solid var(--border);color:var(--muted);font-size:13px;text-align:center}
+footer a{color:var(--muted)}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.001ms!important;transition-duration:.001ms!important}html{scroll-behavior:auto}}</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div class="brand">老头<span>的小站</span></div>
+    <div><a href="/blog/">← 全部文章</a> · <a href="/">回主页</a> · <a href="/rss.xml">RSS</a></div>
+  </div>
+
+  <div class="layout">
+    <main>
+      <h1>怎么写一篇新文章</h1>
+      <div class="meta">
+        <span>🗓 2026-12-01</span>
+        <span class="tag">折腾</span>
+        <span>约 3 分钟读完</span>
+      </div>
+
+      <article>
+<p>不用装软件，也不用会写代码，三步就够。</p>
+<h2 id="第一步-建一个文件">第一步：建一个文件</h2>
+<p>在仓库的 <code>blog/posts/</code> 目录里新建一个 <code>.md</code> 文件，文件名就是这篇文章的地址，最好用英文或拼音：</p>
+<p>    例如：my-first-post.md</p>
+<p>里面直接用 Markdown 写内容。常用的就这几个：</p>
+<pre><code class="language-markdown"># 一级标题
+## 二级标题
+
+正文段落，空一行就是一段。
+
+- 列表项
+- 第二个列表项
+
+1. 有序列表
+2. 第二条
+
+**加粗**、*斜体*、`行内代码`
+
+&gt; 引用一句话
+
+[链接文字](https://example.com)</code></pre>
+<h2 id="第二步-在清单里登记">第二步：在清单里登记</h2>
+<p>打开 <code>blog/posts.json</code>，在大括号里加一条：</p>
+<pre><code class="language-json">{
+  &quot;slug&quot;: &quot;my-first-post&quot;,
+  &quot;title&quot;: &quot;文章标题&quot;,
+  &quot;date&quot;: &quot;2026-12-01&quot;,
+  &quot;tag&quot;: &quot;随笔&quot;,
+  &quot;summary&quot;: &quot;一句话简介，列表里显示这一行&quot;
+}</code></pre>
+<p>几个字段的意思：</p>
+<table><thead><tr><th>字段</th><th>作用</th><th>必填</th></tr></thead><tbody><tr><td>slug</td><td>文件名，不带 <code>.md</code></td><td>是</td></tr><tr><td>title</td><td>列表和文章页显示的标题</td><td>是</td></tr><tr><td>date</td><td>日期，格式 <code>年-月-日</code></td><td>是</td></tr><tr><td>tag</td><td>分类标签，随便写</td><td>否</td></tr><tr><td>summary</td><td>列表里那行小字</td><td>否</td></tr></tbody></table>
+<h2 id="第三步-推上去">第三步：推上去</h2>
+<p>推到 GitHub 的 <code>main</code> 分支就行，剩下的事自动做。</p>
+<p>推上去之后，仓库里的自动流程会跑一遍：</p>
+<ul><li>把这篇 Markdown 变成独立的静态页 <code>/blog/你的-slug/</code></li><li>更新 <code>/rss.xml</code> 订阅文件</li><li>更新 <code>/sitemap.xml</code> 站点地图（搜索引擎靠它发现新文章）</li></ul>
+<p>一两分钟后 GitHub Pages 重新发布，刷新 <code>/blog/</code> 就能看到。</p>
+<h2 id="想在本地先看效果">想在本地先看效果</h2>
+<p>电脑上装了 Node 的话，在站点根目录跑一句：</p>
+<pre><code>node scripts/build.mjs</code></pre>
+<p>它会在本地生成同样的文章页、RSS 和 sitemap，双击 <code>blog/你的-slug/index.html</code> 就能预览，确认没问题再推。</p>
+<h2 id="小提示">小提示</h2>
+<ul><li><strong>文件名和 slug 必须一模一样</strong>，差一个字母文章就打不开</li><li><code>posts.json</code> 里的引号、逗号必须是英文的，中文引号会让整份清单读不出来</li><li>图片放在 <code>blog/</code> 下面，文章里用 <code>/blog/图片名.jpg</code> 引用</li><li>想删文章：从 <code>posts.json</code> 里删掉那条，再删掉 <code>.md</code> 文件，构建脚本会把过期目录一起清掉</li></ul>
+      </article>
+
+      <div class="pager">
+        <span></span>
+        <a href="/blog/hello-blog/" style="text-align:right"><small>下一篇 →</small>博客开通了：这站现在能写文章了</a>
+      </div>
+
+      <div class="disclaimer">
+        本文由「老头的小站」原创，转载请注明出处与原文链接。文中观点仅为个人记录，不构成任何建议。
+      </div>
+    </main>
+    <nav class="toc" aria-label="文章目录"><h2>目录</h2><ol><li class="lv2"><a href="#第一步-建一个文件">第一步：建一个文件</a></li><li class="lv2"><a href="#第二步-在清单里登记">第二步：在清单里登记</a></li><li class="lv2"><a href="#第三步-推上去">第三步：推上去</a></li><li class="lv2"><a href="#想在本地先看效果">想在本地先看效果</a></li><li class="lv2"><a href="#小提示">小提示</a></li></ol></nav>
+  </div>
+
+  <footer><a href="/">回主页</a> · <a href="/blog/">全部文章</a> · © 2026 老头的小站</footer>
+</div>
+</body>
+</html>
