@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>老头的小站 · 博客</title>
+    <link>https://laotou.is-a.dev/blog/</link>
+    <description>记录生活、折腾和各种瞎捣鼓。</description>
+    <language>zh-CN</language>
+    <lastBuildDate>Wed, 02 Dec 2026 00:28:30 GMT</lastBuildDate>
+    <atom:link href="https://laotou.is-a.dev/rss.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>博客开通了：这站现在能写文章了</title>
+      <link>https://laotou.is-a.dev/blog/hello-blog/</link>
+      <guid isPermaLink="true">https://laotou.is-a.dev/blog/hello-blog/</guid>
+      <pubDate>Tue, 01 Dec 2026 00:00:00 GMT</pubDate>
+      <category>随笔</category>
+      <description>以前只能存在自己浏览器里的草稿，现在变成了谁打开都能看的公开文章。</description>
+    </item>
+    <item>
+      <title>怎么写一篇新文章</title>
+      <link>https://laotou.is-a.dev/blog/how-to-write/</link>
+      <guid isPermaLink="true">https://laotou.is-a.dev/blog/how-to-write/</guid>
+      <pubDate>Tue, 01 Dec 2026 00:00:00 GMT</pubDate>
+      <category>折腾</category>
+      <description>三步：建一个 Markdown 文件、在清单里登记、推上去。不会代码也能写。</description>
+    </item>
+  </channel>
+</rss>
