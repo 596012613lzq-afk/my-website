@@ -9,7 +9,8 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="老头的小站">
 <meta property="og:description" content="我的个人主页，记录生活、爱好和瞎捣鼓的日常。">
-<meta property="og:image" content="https://laotou.is-a.dev/og-image.png">
+<meta property="og:image" content="https://laotou.is-a.dev/og-image.jpg">
+<meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="老头的小站 —— laotou.is-a.dev">
@@ -29,7 +30,9 @@
 }
 </script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%230a0e17'/%3E%3Ctext x='50' y='68' font-size='52' font-family='sans-serif' font-weight='bold' fill='%2300d4ff' text-anchor='middle'%3E老%3C/text%3E%3C/svg%3E">
-<link rel="apple-touch-icon" href="avatar.jpg">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.json">
+<meta name="theme-color" content="#0a0e17" id="themeColor">
 <style>
 /* ===== 主题变量：默认深色，浅色模式覆盖 ===== */
 :root{
@@ -623,20 +626,20 @@ function switchCity(){
   loadWeather();
 }
 
-/* ===== 访客计数（真实计数，失败降级本机） ===== */
+/* ===== 访客计数（真实计数；接口挂了就留空，不显示假数字） ===== */
 async function loadVisitor(){
   const el=$('visitorCount');
-  const key='laotou-site-visits';
+  const base='https://abacus.jasoncameron.dev/';
+  const repeat=sessionStorage.getItem('visited')==='1';
   try{
-    const r=await fetchTimeout('https://api.counterapi.dev/v1/laotou-miku/'+key+'/up',5000);
+    const r=await fetchTimeout(base+(repeat?'get':'hit')+'/laotou-site/visits',5000);
     if(!r.ok) throw 0;
     const d=await r.json();
-    if(!d||!d.count) throw 0;
-    el.textContent='访客 '+d.count;
+    if(!d||typeof d.value!=='number') throw 0;
+    el.textContent='访客 '+d.value.toLocaleString();
+    sessionStorage.setItem('visited','1');
   }catch(e){
-    let local=parseInt(localStorage.getItem('localVisit')||'0')+1;
-    localStorage.setItem('localVisit',local);
-    el.textContent='本机 '+local+' 次';
+    el.textContent='访客 —';
   }
 }
 loadVisitor();
@@ -646,6 +649,8 @@ function applyTheme(light){
   document.body.classList.toggle('light',light);
   $('themeBtn').textContent=light?'🌙':'☀️';
   $('themeBtn').title=light?'切到深色':'切到浅色';
+  const tc=$('themeColor');
+  if(tc) tc.setAttribute('content',light?'#f2f6fb':'#0a0e17');
 }
 let isLight=localStorage.getItem('theme')==='light';
 applyTheme(isLight);
