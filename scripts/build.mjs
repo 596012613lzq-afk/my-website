@@ -225,7 +225,7 @@ for (let idx = 0; idx < posts.length; idx++) {
     mainEntityOfPage: { '@type': 'WebPage', '@id': url },
     author: { '@type': 'Person', name: '老头', url: `${SITE}/` },
     publisher: { '@type': 'Person', name: '老头', url: `${SITE}/` },
-    image: `${SITE}/og-image.png`,
+    image: `${SITE}/og-image.jpg`,
     keywords: p.tag || undefined,
   };
 
@@ -240,12 +240,13 @@ for (let idx = 0; idx < posts.length; idx++) {
 <meta property="og:type" content="article">
 <meta property="og:title" content="${esc(p.title)}">
 <meta property="og:description" content="${esc(p.summary || '')}">
-<meta property="og:image" content="${SITE}/og-image.png">
+<meta property="og:image" content="${SITE}/og-image.jpg">
 <meta property="og:url" content="${url}">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="alternate" type="application/rss+xml" title="老头的小站 · 博客" href="${SITE}/rss.xml">
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="/avatar.jpg">
+<link rel="manifest" href="/manifest.json">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <script type="application/ld+json">${JSON.stringify(jsonld)}</script>
 <style>${STYLE}</style>
 </head>
