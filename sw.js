@@ -1,5 +1,5 @@
-const CACHE_NAME = 'laotou-site-v7';
-const ASSETS = ['./', './index.html', './avatar.jpg', './icon.svg', './og-image.png'];
+const CACHE_NAME = 'laotou-site-v8';
+const ASSETS = ['./', './index.html', './avatar.jpg', './icon.svg', './icon-192.png', './manifest.json'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE_NAME).then(c => c.addAll(ASSETS)).catch(() => {}));
