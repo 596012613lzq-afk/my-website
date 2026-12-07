@@ -290,6 +290,8 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
     <div class="hero-actions">
       <a href="#about" class="btn-hero btn-primary">开始探索</a>
       <button class="btn-hero btn-ghost" onclick="shareWebsite()">📤 分享给小伙伴</button>
+      <button class="btn-hero btn-ghost" id="installBtn" type="button" onclick="installApp()"
+              style="display:none" title="装到桌面后，从图标直接打开，像 App 一样">📲 装到桌面</button>
     </div>
   </section>
 
@@ -972,6 +974,54 @@ if ('serviceWorker' in navigator) {
     navigator.serviceWorker.register('/sw.js').catch(function(){});
   });
 }
+</script>
+<script>
+/* ===== 装到桌面（PWA 安装入口） ===== */
+(function(){
+  var btn = document.getElementById('installBtn');
+  if(!btn) return;
+
+  var standalone = (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches)
+    || window.navigator.standalone === true;
+  if(standalone) return;
+
+  var ua = navigator.userAgent || '';
+  var isIOS = /iPad|iPhone|iPod/.test(ua) || (navigator.maxTouchPoints > 1 && /Macintosh/.test(ua));
+  var isMobile = /Android|iPhone|iPad|iPod|Mobile/i.test(ua);
+  var deferred = null;
+
+  window.addEventListener('beforeinstallprompt', function(e){
+    e.preventDefault();
+    deferred = e;
+    btn.style.display = '';
+    btn.textContent = '📲 装到桌面';
+  });
+
+  window.addEventListener('appinstalled', function(){
+    btn.style.display = 'none';
+  });
+
+  window.installApp = function(){
+    if(deferred){
+      deferred.prompt();
+      deferred.userChoice.then(function(c){
+        if(c && c.outcome === 'accepted') btn.style.display = 'none';
+        deferred = null;
+      }).catch(function(){});
+      return;
+    }
+    if(isIOS){
+      alert('iPad / iPhone 上装到桌面：' + '\n\n' + '1. 用 Safari 打开本站' + '\n' + '2. 点底部「分享」按钮（方框向上箭头）' + '\n' + '3. 往下找「添加到主屏幕」' + '\n' + '4. 点右上角「添加」');
+      return;
+    }
+    alert('这个浏览器没给出安装入口。' + '\n\n' + (isMobile
+      ? '用 Chrome 打开本站，菜单里点「添加到主屏幕」或「安装应用」。'
+      : '换 Chrome 或 Edge 打开本站，地址栏右侧会出现安装图标；也可以在右上角菜单里找「安装 老头的小站」。'));
+  };
+
+  // 不管浏览器支不支持自动弹窗，入口都先露出来；点了没 prompt 就给操作指引
+  btn.style.display = '';
+})();
 </script>
 </body>
 </html>
