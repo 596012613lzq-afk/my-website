@@ -283,7 +283,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
   <!-- ===== 首屏 ===== -->
   <section class="hero" id="home">
     <div id="starField"></div>
-    <img class="avatar" src="avatar.jpg" alt="我的头像">
+    <img class="avatar" src="avatar.jpg" alt="我的头像" width="118" height="118" decoding="async">
     <h1>老头的小站</h1>
     <p class="tagline">一个二年级“废柴”自己捣鼓的个人主页 —— 记录生活、爱好和摆烂日常。</p>
     <a class="domain-badge" href="https://laotou.is-a.dev/" target="_blank" rel="noopener">🌐 laotou.is-a.dev</a>
@@ -329,7 +329,12 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
     <div class="card card-wide" id="music">
       <h2>🎵 音乐 · 网易云歌单</h2>
       <p>网易云热门华语国风歌曲，点歌直接放～</p>
-      <iframe src="https://music.163.com/outchain/player?type=0&id=13103739035&auto=0&height=320" frameborder="0" allow="autoplay" style="width:100%;height:320px;border:0;border-radius:10px;overflow:hidden;margin-top:12px;display:block"></iframe>
+      <div id="musicHolder" role="button" tabindex="0" onclick="loadMusic()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();loadMusic()}"
+           style="margin-top:12px;height:320px;border:1px dashed rgba(255,255,255,.18);border-radius:10px;background:rgba(255,255,255,.03);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;cursor:pointer;user-select:none">
+        <span style="font-size:36px;line-height:1">▶</span>
+        <span style="font-size:13.5px;color:var(--text-dim)">点这里载入网易云播放器</span>
+        <span style="font-size:12px;color:var(--text-dim);opacity:.75">点了才会连网易云，不点不加载</span>
+      </div>
       <p style="margin-top:12px;font-size:12.5px;color:var(--text-dim)">放不出来就去网易云听：<a href="https://music.163.com/playlist?id=13103739035" target="_blank" rel="noopener" style="color:var(--accent)">打开歌单 ↗</a></p>
     </div>
   </div>
@@ -828,8 +833,8 @@ async function showIP(target){
   box.style.display='block';
   box.textContent='查询中…';
   const urls = target
-    ? ['https://ipwho.is/'+encodeURIComponent(target),'https://ipapi.co/'+encodeURIComponent(target)+'/json/']
-    : ['https://ipwho.is/','https://ipapi.co/json/'];
+    ? ['https://ipwho.is/'+encodeURIComponent(target)]
+    : ['https://ipwho.is/'];
   for(let i=0;i<urls.length;i++){
     try{
       const r=await fetchTimeout(urls[i],6000);
@@ -946,6 +951,27 @@ renderMessages();
     })
     .catch(()=>{ el.innerHTML=''; });
 })();
+
+/* ===== 网易云播放器：点击后才加载 ===== */
+function loadMusic(){
+  const h=document.getElementById('musicHolder');
+  if(!h) return;
+  const f=document.createElement('iframe');
+  f.src='https://music.163.com/outchain/player?type=0&id=13103739035&auto=0&height=320';
+  f.setAttribute('frameborder','0');
+  f.setAttribute('allow','autoplay');
+  f.setAttribute('title','网易云音乐歌单播放器');
+  f.style.cssText='margin-top:12px;width:100%;height:320px;border:0;border-radius:10px;overflow:hidden;display:block';
+  h.replaceWith(f);
+}
+</script>
+<script>
+/* ===== 注册 Service Worker（离线缓存 / 二次访问加速） ===== */
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function(){
+    navigator.serviceWorker.register('/sw.js').catch(function(){});
+  });
+}
 </script>
 </body>
 </html>
