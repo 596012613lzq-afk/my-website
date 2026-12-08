@@ -1,4 +1,4 @@
-const CACHE_NAME = 'laotou-site-v8';
+const CACHE_NAME = 'laotou-site-v9';
 const ASSETS = ['./', './index.html', './avatar.jpg', './icon.svg', './icon-192.png', './manifest.json'];
 
 self.addEventListener('install', e => {
