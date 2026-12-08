@@ -3,27 +3,49 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>404 - 走错路啦 | 老头的小站</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0a0e17">
+<title>404 · 这页不存在 | 老头的小站</title>
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="/icon.svg">
 <style>
-body{background:#0a0e17;color:#e0e6ed;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;height:100vh;margin:0;text-align:center;}
-.emoji{font-size:80px;margin-bottom:20px;animation:bounce 1s infinite;}
-@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-15px)}}
-h1{font-size:48px;color:#00d4ff;margin:0 0 10px;}
-p{color:#8892b0;font-size:16px;margin:5px 0;}
-.btn{display:inline-block;margin-top:25px;background:#00d4ff;color:#0a0e17;padding:12px 30px;border-radius:25px;text-decoration:none;font-weight:600;transition:transform .2s;margin-left:8px;}
-.btn:hover{transform:translateY(-2px);}
-.btn2{background:#1a2a3a;color:#8892b0;}
-@media (prefers-reduced-motion: reduce){.emoji{animation:none}.btn:hover{transform:none}}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(1200px 600px at 50% -10%,#12203a 0%,#0a0e17 55%);color:#e0e6ed;
+     font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif;
+     display:flex;flex-direction:column;align-items:center;justify-content:center;padding:32px 20px;text-align:center}
+.emoji{font-size:76px;line-height:1;margin-bottom:14px;animation:bounce 2.2s ease-in-out infinite}
+@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+h1{font-size:clamp(38px,11vw,56px);margin:0;letter-spacing:.06em;color:#00d4ff}
+p{margin:8px 0;color:#8892b0;font-size:15px;line-height:1.7}
+.path{display:inline-block;margin-top:14px;max-width:100%;padding:7px 14px;border-radius:8px;background:rgba(255,255,255,.05);
+      border:1px solid rgba(255,255,255,.08);color:#b9c3d6;font-size:13px;font-family:ui-monospace,Consolas,monospace;
+      word-break:break-all}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;width:100%;max-width:520px;margin-top:26px}
+.grid a{display:flex;align-items:center;justify-content:center;gap:6px;padding:13px 10px;border-radius:12px;text-decoration:none;
+        background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.09);color:#e0e6ed;font-size:14px;transition:.18s}
+.grid a:hover,.grid a:focus-visible{border-color:#00d4ff;color:#00d4ff;transform:translateY(-2px);outline:none}
+.grid a.primary{background:#00d4ff;color:#0a0e17;border-color:#00d4ff;font-weight:700}
+.grid a.primary:hover{background:#4ae0ff;color:#0a0e17}
+.hint{margin-top:22px;font-size:12.5px;color:#6b7690}
+@media (prefers-reduced-motion: reduce){.emoji{animation:none}.grid a:hover{transform:none}}
 </style>
 </head>
 <body>
 <div class="emoji">🐶</div>
 <h1>404</h1>
-<p>球球把这页吃了！</p>
-<p>你要找的页面不存在或被挪走了</p>
-<div>
-<a href="/" class="btn">🏠 回到首页</a>
-<a href="/blog/" class="btn btn2">📝 去看博客</a>
+<p>球球把这页啃了，骨头都没剩</p>
+<span class="path" id="path">/</span>
+<div class="grid">
+  <a class="primary" href="/">🏠 回首页</a>
+  <a href="/blog/">📝 看博客</a>
+  <a href="/#message">💬 去留言</a>
+  <a href="/#movie">🎬 影视搜索</a>
+  <a href="/#iplookup">📍 IP 查询</a>
+  <a href="/#tools">🧰 工具箱</a>
 </div>
+<p class="hint">要是你确定这页以前有过，那就是我手滑删了，去留言板骂我两句。</p>
+<script>
+try{ var p = location.pathname + location.search; document.getElementById('path').textContent = p.length > 90 ? p.slice(0,90) + '…' : p; }catch(e){}
+</script>
 </body>
 </html>
