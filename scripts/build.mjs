@@ -333,7 +333,7 @@ const rss = `<?xml version="1.0" encoding="UTF-8"?>
     <link>${SITE}/blog/</link>
     <description>记录生活、折腾和各种瞎捣鼓。</description>
     <language>zh-CN</language>
-    <lastBuildDate>${(built[0] && built[0].date ? new Date(`${built[0].date}T08:00:00+08:00`) : new Date('2026-12-01T08:00:00+08:00')).toUTCString()}</lastBuildDate>
+    <lastBuildDate>${(built[0] && built[0].date ? new Date(`${built[0].date}T08:00:00+08:00`) : new Date()).toUTCString()}</lastBuildDate>
     <atom:link href="${SITE}/rss.xml" rel="self" type="application/rss+xml"/>
 ${rssItems}
   </channel>
@@ -342,8 +342,9 @@ ${rssItems}
 writeFileSync(join(ROOT, 'rss.xml'), rss, 'utf8');
 console.log('✓ 生成 rss.xml');
 
-// sitemap
-const today = (built[0] && built[0].date) || '2026-12-01';
+// sitemap —— lastmod 用构建当天（北京时间），不再挂死在文章日期上
+const now = new Date();
+const today = new Date(now.getTime() + 8 * 3600 * 1000).toISOString().slice(0, 10);
 const urls = [
   { loc: `${SITE}/`, lastmod: today, changefreq: 'weekly', priority: '1.0' },
   { loc: `${SITE}/blog/`, lastmod: today, changefreq: 'weekly', priority: '0.9' },
