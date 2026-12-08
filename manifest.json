@@ -36,5 +36,44 @@
       "type": "image/png",
       "purpose": "maskable"
     }
+  ],
+  "shortcuts": [
+    {
+      "name": "看博客",
+      "short_name": "博客",
+      "description": "打开博客文章列表",
+      "url": "/blog/",
+      "icons": [{ "src": "icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "去留言",
+      "short_name": "留言",
+      "description": "直接跳到留言板",
+      "url": "/#message",
+      "icons": [{ "src": "icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "影视搜索",
+      "short_name": "影视",
+      "description": "打开影视搜索区块",
+      "url": "/#movie",
+      "icons": [{ "src": "icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "screenshot-desktop.png",
+      "sizes": "1280x720",
+      "type": "image/png",
+      "form_factor": "wide",
+      "label": "首页：头像、导航和装到桌面入口"
+    },
+    {
+      "src": "screenshot-mobile.png",
+      "sizes": "720x1280",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "手机上的首页"
+    }
   ]
 }
