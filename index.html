@@ -16,6 +16,9 @@
 <meta property="og:image:alt" content="老头的小站 —— laotou.is-a.dev">
 <meta property="og:url" content="https://laotou.is-a.dev/">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://laotou.is-a.dev/og-image.jpg">
+<meta name="twitter:image:alt" content="老头的小站 —— laotou.is-a.dev">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <link rel="alternate" type="application/rss+xml" title="老头的小站 · 博客" href="https://laotou.is-a.dev/rss.xml">
 <link rel="canonical" href="https://laotou.is-a.dev/">
 <!-- 首屏要用到的接口，提前握手省一个来回 -->
@@ -27,15 +30,32 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "WebSite",
-  "name": "老头的小站",
-  "alternateName": "laotou",
-  "url": "https://laotou.is-a.dev/",
-  "description": "老头的小站 —— 个人主页，记录生活、爱好和瞎捣鼓的日常。",
-  "inLanguage": "zh-CN"
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "name": "老头的小站",
+      "alternateName": "laotou",
+      "url": "https://laotou.is-a.dev/",
+      "description": "老头的小站 —— 个人主页，记录生活、爱好和瞎捣鼓的日常。",
+      "inLanguage": "zh-CN",
+      "publisher": { "@id": "https://laotou.is-a.dev/#person" }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://laotou.is-a.dev/#person",
+      "name": "老头",
+      "alternateName": "laotou",
+      "url": "https://laotou.is-a.dev/",
+      "image": "https://laotou.is-a.dev/avatar.jpg",
+      "description": "个人网站「老头的小站」的作者，喜欢瞎捣鼓电脑和软件。",
+      "sameAs": ["https://github.com/596012613lzq-afk"]
+    }
+  ]
 }
 </script>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%230a0e17'/%3E%3Ctext x='50' y='68' font-size='52' font-family='sans-serif' font-weight='bold' fill='%2300d4ff' text-anchor='middle'%3E老%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="/icon.svg">
+<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <link rel="manifest" href="/manifest.json">
 <meta name="theme-color" content="#0a0e17" id="themeColor">
@@ -324,7 +344,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
     </div>
     <div class="card">
       <h2>最近在干嘛</h2>
-      <p id="randomLine">点一下看看今天的状态 👇</p>
+      <p id="randomLine" aria-live="polite">点一下看看今天的状态 👇</p>
       <button class="btn" style="margin-top:12px" onclick="rollStatus()">摇一句</button>
       <div id="latestPosts" style="margin-top:16px;font-size:13.5px"></div>
     </div>
@@ -349,10 +369,10 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
         <h3>🎮 猜数字</h3>
         <p class="tip">我想了个 1-100 的数，你来猜。</p>
         <div class="row">
-          <input type="number" class="input" id="guessInput" placeholder="输入数字" min="1" max="100" style="max-width:160px">
+          <input type="number" class="input" id="guessInput" aria-label="猜数字：输入 1 到 100 的整数" placeholder="输入数字" min="1" max="100" style="max-width:160px">
           <button class="btn" onclick="checkGuess()">猜！</button>
         </div>
-        <div id="guessResult" style="display:none;margin-top:10px;padding:10px;border-radius:8px;font-size:14px"></div>
+        <div id="guessResult" aria-live="polite" aria-atomic="true" style="display:none;margin-top:10px;padding:10px;border-radius:8px;font-size:14px"></div>
       </div>
       <div class="tool">
         <h3>🎲 掷骰子</h3>
@@ -367,7 +387,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
         <h3>🔮 今日运势</h3>
         <p class="tip">输入名字，抽一句今天的运势。</p>
         <div class="row">
-          <input type="text" class="input" id="fortuneName" placeholder="你的名字" style="max-width:200px">
+          <input type="text" class="input" id="fortuneName" aria-label="你的名字，用于测运势" placeholder="你的名字" style="max-width:200px">
           <button class="btn" onclick="getFortune()">测运势</button>
         </div>
         <div id="fortuneResult" style="display:none;margin-top:10px;padding:10px;border-radius:8px;background:var(--bg-soft);font-size:14px"></div>
@@ -376,7 +396,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
         <h3>✅ 今日待办</h3>
         <p class="tip">写下要做的事，做完打勾。</p>
         <div class="row" style="margin-bottom:12px">
-          <input type="text" class="input" id="todoInput" placeholder="要做什么？" style="flex:1;min-width:160px">
+          <input type="text" class="input" id="todoInput" aria-label="待办事项内容" placeholder="要做什么？" style="flex:1;min-width:160px">
           <button class="btn" onclick="addTodo()">添加</button>
         </div>
         <div id="todoList"></div>
@@ -385,8 +405,8 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
         <h3>🎨 画画板</h3>
         <p class="tip">想画什么画什么，选颜色、调粗细。</p>
         <div class="row" style="margin-bottom:10px">
-          <input type="color" id="brushColor" value="#00d4ff" style="width:42px;height:30px;border:none;background:none;cursor:pointer">
-          <input type="range" id="brushSize" min="1" max="24" value="4" style="width:110px">
+          <input type="color" id="brushColor" aria-label="画笔颜色" value="#00d4ff" style="width:42px;height:30px;border:none;background:none;cursor:pointer">
+          <input type="range" id="brushSize" aria-label="画笔粗细" min="1" max="24" value="4" style="width:110px">
           <button class="btn btn-danger" onclick="clearCanvas()">清空</button>
         </div>
         <canvas id="drawCanvas" width="820" height="380" style="border:1px solid var(--border);border-radius:9px;background:#fff;max-width:100%;cursor:crosshair"></canvas>
@@ -395,7 +415,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
         <h3>🧮 计算器</h3>
         <p class="tip">加减乘除，做数学题用。</p>
         <div style="max-width:290px">
-          <input type="text" class="input" id="calcDisplay" readonly style="text-align:right;font-size:22px;margin-bottom:10px">
+          <input type="text" class="input" id="calcDisplay" aria-label="计算结果" readonly style="text-align:right;font-size:22px;margin-bottom:10px">
           <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px">
             <button class="btn" onclick="calcPress('C')">C</button>
             <button class="btn" onclick="calcPress('DEL')">⌫</button>
@@ -483,7 +503,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
     <h2>📍 IP 归属地查询</h2>
     <p class="hint">输入一个 IP（IPv4 / IPv6 都行），或者直接点下面的按钮查你自己的地址。现在多数宽带是 IPv4+IPv6 双栈，所以默认会先走 IPv6。</p>
     <div class="row">
-      <input type="text" class="input" id="ipInput" placeholder="比如 8.8.8.8 或 2409:8a47:..." style="flex:1;min-width:200px">
+      <input type="text" class="input" id="ipInput" aria-label="要查询的 IP 地址" placeholder="比如 8.8.8.8 或 2409:8a47:..." style="flex:1;min-width:200px">
       <button class="btn" onclick="showIP()">查询</button>
     </div>
     <div class="row" style="margin-top:10px">
@@ -491,7 +511,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
       <button class="btn" style="background:var(--bg-soft);color:var(--text);border:1px solid var(--border)" onclick="lookupSelf('v6')">查我的 IPv6</button>
       <button class="btn" style="background:var(--bg-soft);color:var(--text);border:1px solid var(--border)" onclick="lookupSelf('auto')">本次连接（自动）</button>
     </div>
-    <div id="ipResult" style="display:none;margin-top:14px;padding:14px;border-radius:9px;background:var(--bg-soft);font-size:14px;line-height:1.9"></div>
+    <div id="ipResult" aria-live="polite" aria-atomic="true" style="display:none;margin-top:14px;padding:14px;border-radius:9px;background:var(--bg-soft);font-size:14px;line-height:1.9"></div>
     <p class="hint" style="margin-top:14px;margin-bottom:0">想要不联网也能查的离线版（装在本机）：<a href="https://github.com/lionsoul2014/ip2region" target="_blank" rel="noopener" style="color:var(--accent)">ip2region 开源地址 ↗</a></p>
   </section>
 
@@ -507,8 +527,8 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
       </div>
     </div>
     <p class="hint">下面这个是草稿箱，写在本机的就只存在这台电脑的浏览器里，别人看不到。</p>
-    <input type="text" class="input" id="blogTitle" placeholder="文章标题…" style="margin-bottom:10px">
-    <textarea class="textarea" id="blogContent" placeholder="写点什么…" style="height:110px;margin-bottom:10px"></textarea>
+    <input type="text" class="input" id="blogTitle" aria-label="文章标题" placeholder="文章标题…" style="margin-bottom:10px">
+    <textarea class="textarea" id="blogContent" aria-label="文章正文" placeholder="写点什么…" style="height:110px;margin-bottom:10px"></textarea>
     <div class="row">
       <button class="btn" onclick="saveBlog()">发布</button>
       <button class="btn" onclick="exportData()" style="background:var(--bg-soft);color:var(--text);border:1px solid var(--border)">导出全部内容</button>
@@ -519,7 +539,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
   <!-- ===== 日记 ===== -->
   <section class="section" id="diary">
     <h2>📔 我的日记</h2>
-    <textarea class="textarea" id="diaryInput" placeholder="今天发生了什么…"></textarea>
+    <textarea class="textarea" id="diaryInput" aria-label="日记内容" placeholder="今天发生了什么…"></textarea>
     <button class="btn" style="margin-top:10px" onclick="saveDiary()">保存</button>
     <div id="diaryList" style="margin-top:16px"></div>
   </section>
@@ -531,8 +551,8 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
     <div class="row" style="margin-bottom:14px">
       <a class="btn" style="text-decoration:none;background:var(--bg-soft);color:var(--text);border:1px solid var(--border-strong)" href="https://github.com/596012613lzq-afk/my-website/issues/new?title=%E7%95%99%E8%A8%80&body=%E6%83%B3%E8%AF%B4%E7%9A%84%E8%AF%9D%EF%BC%9A" target="_blank" rel="noopener">📮 公开留言（要登录 GitHub）</a>
     </div>
-    <input type="text" class="input" id="messageName" placeholder="你的名字" style="margin-bottom:10px">
-    <textarea class="textarea" id="messageInput" placeholder="写点什么…" style="min-height:70px;margin-bottom:10px"></textarea>
+    <input type="text" class="input" id="messageName" aria-label="留言者名字" placeholder="你的名字" style="margin-bottom:10px">
+    <textarea class="textarea" id="messageInput" aria-label="留言内容" placeholder="写点什么…" style="min-height:70px;margin-bottom:10px"></textarea>
     <button class="btn" onclick="saveMessage()">留在本机</button>
     <div id="messageList" style="margin-top:16px"></div>
   </section>
@@ -749,7 +769,7 @@ function renderTodos(){
   if(!list.length){el.innerHTML='<div class="empty">还没有待办，加一个吧</div>';return;}
   el.innerHTML=list.map((t,i)=>
     '<div style="display:flex;align-items:center;gap:10px;padding:10px 12px;background:var(--bg-soft);border-radius:8px;margin-bottom:8px">'
-    +'<input type="checkbox" '+(t.done?'checked':'')+' onchange="toggleTodo('+i+')" style="width:18px;height:18px;cursor:pointer">'
+    +'<input type="checkbox" aria-label="标记完成" '+(t.done?'checked':'')+' onchange="toggleTodo('+i+')" style="width:18px;height:18px;cursor:pointer">'
     +'<span style="flex:1;font-size:14px;'+(t.done?'text-decoration:line-through;color:var(--text-dim)':'')+'">'+esc(t.text)+'</span>'
     +'<button class="del" onclick="delTodo('+i+')">🗑️</button></div>'
   ).join('');
