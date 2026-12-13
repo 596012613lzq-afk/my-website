@@ -310,8 +310,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
     <div class="hero-actions">
       <a href="#about" class="btn-hero btn-primary">开始探索</a>
       <button class="btn-hero btn-ghost" onclick="shareWebsite()">📤 分享给小伙伴</button>
-      <button class="btn-hero btn-ghost" id="installBtn" type="button" onclick="installApp()"
-              style="display:none" title="装到桌面后，从图标直接打开，像 App 一样">📲 装到桌面</button>
+      <button class="btn-hero btn-ghost" id="installBtn" type="button" onclick="installApp()" title="装到桌面后，从图标直接打开，像 App 一样">📲 装到桌面</button>
     </div>
   </section>
 
@@ -479,6 +478,17 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
       <a href="https://github.com/harry0703/MoneyPrinterTurbo" target="_blank" rel="noopener" class="link-item"><span>🎬</span>一键做视频</a>
     </div>
     <p class="hint" style="margin-top:16px;margin-bottom:0">这些全是网页，谁打开都能用，不用先装东西。</p>
+  </section>
+
+  <!-- ===== 装到设备（PWA 安装引导） ===== -->
+  <section class="section" id="install">
+    <h2>📲 装到手机 / 电脑</h2>
+    <p class="hint">本站本身就是可以安装的网页应用，不用下载任何安装包。按下面的提示走两步，桌面上就会多出一个图标，以后点图标直接全屏打开，跟 App 一样。</p>
+    <div class="row" style="flex-wrap:wrap;gap:10px;margin-bottom:16px">
+      <button class="btn" type="button" onclick="installApp()">📲 安装到设备</button>
+      <button class="btn" type="button" onclick="copySiteLink()" style="background:transparent;color:var(--text);border:1px solid var(--border-strong)">复制网址</button>
+    </div>
+    <div id="installGuide" style="font-size:13.5px;line-height:2;color:var(--text-dim)">正在识别你的设备…</div>
   </section>
 
   <!-- ===== 影视搜索（ZIP0） ===== -->
@@ -996,52 +1006,127 @@ if ('serviceWorker' in navigator) {
 }
 </script>
 <script>
-/* ===== 装到桌面（PWA 安装入口） ===== */
+/* ===== 装到设备（PWA 安装引导，适配手机 / 电脑） ===== */
 (function(){
-  var btn = document.getElementById('installBtn');
-  if(!btn) return;
-
+  var ua = navigator.userAgent || '';
   var standalone = (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches)
     || window.navigator.standalone === true;
-  if(standalone) return;
-
-  var ua = navigator.userAgent || '';
   var isIOS = /iPad|iPhone|iPod/.test(ua) || (navigator.maxTouchPoints > 1 && /Macintosh/.test(ua));
-  var isMobile = /Android|iPhone|iPad|iPod|Mobile/i.test(ua);
+  var isAndroid = /Android/i.test(ua);
+  var isMobile = isAndroid || isIOS || /Mobile/i.test(ua);
+  var isWeChat = /MicroMessenger/i.test(ua);
+  var isInApp = /MicroMessenger|QQ\/|Weibo|aweme|BytedanceWebview|Douyin|XHS|xiaohongshu|Alipay/i.test(ua);
+  var isSafari = /Safari/.test(ua) && !/CriOS|FxiOS|EdgiOS|Chrome|Chromium/i.test(ua);
+  var isQuark = /Quark/i.test(ua);
+  var isUC = /UCBrowser|UBrowser/i.test(ua);
+  var isChromium = /Chrome\/|Chromium\/|Edg\//i.test(ua) && !isQuark && !isUC;
   var deferred = null;
+
+  var guideEl = document.getElementById('installGuide');
+
+  function guideText(){
+    if(standalone) return '✅ 已经装好了，以后从桌面（主屏幕）的图标直接打开就行。';
+    if(isInApp) return '⚠️ 现在是在' + (isWeChat ? '微信' : 'App 内置浏览器') + '里打开的，它不允许安装网页应用。<br>点右上角「···」→「在浏览器打开」，再用下面的步骤装。';
+    if(isIOS) return (isSafari ? 'iPhone / iPad 用 Safari 装：' : '当前不是 Safari，装不了（苹果限制）。请用 Safari 打开本站，然后：')
+      + '<br>1. 点底部中间的「分享」按钮（方框向上箭头）'
+      + '<br>2. 往下滑，找到「添加到主屏幕」'
+      + '<br>3. 点右上角「添加」';
+    if(isAndroid){
+      if(isChromium) return '安卓：点上面的「安装到设备」，浏览器会弹出安装框。<br>没弹的话，点地址栏右侧的安装图标，或菜单 →「安装应用」/「添加到主屏幕」。';
+      return '安卓：当前浏览器（' + (isQuark ? '夸克' : isUC ? 'UC' : '非 Chrome 内核') + '）多半不支持安装。<br>用 Chrome 或 Edge 打开本站，再点「安装到设备」就行。';
+    }
+    if(isChromium) return '电脑：点「安装到设备」，Chrome / Edge 会弹出安装框。<br>没弹的话，点地址栏右侧的小图标，或右上角菜单 →「安装 老头的小站」。装好后桌面和开始菜单都有图标，窗口也能独立打开。';
+    return '电脑：请用 Chrome 或 Edge 打开本站，点「安装到设备」；装好后桌面和开始菜单会有图标。';
+  }
+
+  function renderGuide(){
+    if(guideEl) guideEl.innerHTML = guideText();
+  }
+
+  window.openInstallModal = function(title, body){
+    var m = document.getElementById('installModal');
+    var t = document.getElementById('installModalTitle');
+    var b = document.getElementById('installModalBody');
+    if(!m || !t || !b){ alert(body.replace(/<br>/g,'\n')); return; }
+    t.textContent = title;
+    b.innerHTML = body;
+    m.style.display = 'block';
+    document.body.style.overflow = 'hidden';
+  };
+
+  window.closeInstallModal = function(){
+    var m = document.getElementById('installModal');
+    if(m) m.style.display = 'none';
+    document.body.style.overflow = '';
+  };
+
+  window.copySiteLink = function(silentToast){
+    var url = 'https://laotou.is-a.dev/';
+    function done(ok){
+      if(!silentToast) return;
+      var b = document.getElementById('installModalBody');
+      if(b){ var tip = document.createElement('div'); tip.style.cssText='margin-top:10px;color:var(--accent);font-size:13px'; tip.textContent = ok ? '✅ 网址已复制，去浏览器粘贴打开' : '复制失败，请手动输入：' + url; b.appendChild(tip); }
+    }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(function(){ done(true); }).catch(function(){ done(false); });
+    } else {
+      var ta = document.createElement('textarea');
+      ta.value = url; ta.style.position='fixed'; ta.style.opacity='0';
+      document.body.appendChild(ta); ta.select();
+      try{ document.execCommand('copy'); done(true); }catch(e){ done(false); }
+      document.body.removeChild(ta);
+    }
+  };
+
+  window.installApp = function(){
+    if(standalone){ openInstallModal('已经装好了', '✅ 本站已经安装在你的设备上，直接点桌面图标打开即可。'); return; }
+    if(deferred && deferred.prompt){
+      deferred.prompt();
+      deferred.userChoice.then(function(c){
+        if(c && c.outcome === 'accepted'){ deferred = null; renderGuide(); }
+      }).catch(function(){});
+      return;
+    }
+    if(isInApp){
+      openInstallModal('请先跳到浏览器', '现在是 App 内置浏览器，装不了网页应用。<br><br>点右上角「···」，选<b>在浏览器打开</b>，再回来点「安装到设备」。<br><br>也可以点下面的「复制网址」，粘到 Chrome / Safari 里打开。');
+      return;
+    }
+    if(isIOS){
+      openInstallModal('iPhone / iPad 安装方法', '苹果不允许网页一键安装，只能手动加：<br><br>1. 用 <b>Safari</b> 打开本站<br>2. 点底部「分享」（方框向上箭头）<br>3. 往下找「<b>添加到主屏幕</b>」<br>4. 点右上角「添加」<br><br>加完主屏幕上就有图标了。');
+      return;
+    }
+    if(isAndroid && !isChromium){
+      openInstallModal('换个浏览器就能装', '当前浏览器不支持安装网页应用。<br><br>用 <b>Chrome</b> 或 <b>Edge</b> 打开本站，点「安装到设备」就会出现安装框；也可以在浏览器菜单里点「添加到主屏幕」。');
+      return;
+    }
+    openInstallModal('没看到安装弹窗？', '两种手动装法：<br><br>① <b>地址栏右侧</b>有个像「⊕ / 显示器」的小图标，点它就安装；<br>② 右上角菜单 →「安装 老头的小站」或「添加到主屏幕」。<br><br>装好后桌面、开始菜单都会有图标，也能像 App 一样独立窗口打开。');
+  };
 
   window.addEventListener('beforeinstallprompt', function(e){
     e.preventDefault();
     deferred = e;
-    btn.style.display = '';
-    btn.textContent = '📲 装到桌面';
+    renderGuide();
+    if(guideEl) guideEl.innerHTML = '✅ 你的浏览器支持一键安装：点上面的「安装到设备」即可。';
   });
 
   window.addEventListener('appinstalled', function(){
-    btn.style.display = 'none';
+    deferred = null;
+    if(guideEl) guideEl.innerHTML = '✅ 装好了！以后从桌面图标直接打开。';
   });
 
-  window.installApp = function(){
-    if(deferred){
-      deferred.prompt();
-      deferred.userChoice.then(function(c){
-        if(c && c.outcome === 'accepted') btn.style.display = 'none';
-        deferred = null;
-      }).catch(function(){});
-      return;
-    }
-    if(isIOS){
-      alert('iPad / iPhone 上装到桌面：' + '\n\n' + '1. 用 Safari 打开本站' + '\n' + '2. 点底部「分享」按钮（方框向上箭头）' + '\n' + '3. 往下找「添加到主屏幕」' + '\n' + '4. 点右上角「添加」');
-      return;
-    }
-    alert('这个浏览器没给出安装入口。' + '\n\n' + (isMobile
-      ? '用 Chrome 打开本站，菜单里点「添加到主屏幕」或「安装应用」。'
-      : '换 Chrome 或 Edge 打开本站，地址栏右侧会出现安装图标；也可以在右上角菜单里找「安装 老头的小站」。'));
-  };
-
-  // 不管浏览器支不支持自动弹窗，入口都先露出来；点了没 prompt 就给操作指引
-  btn.style.display = '';
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape') closeInstallModal(); });
+  renderGuide();
 })();
 </script>
+<div id="installModal" style="display:none;position:fixed;inset:0;z-index:9999;background:rgba(4,8,16,.8);padding:18px;overflow:auto">
+  <div style="max-width:440px;margin:8vh auto;background:var(--bg-soft);border:1px solid var(--border-strong);border-radius:14px;padding:22px;box-shadow:var(--shadow)">
+    <div id="installModalTitle" style="font-size:16px;font-weight:700;color:var(--accent);margin-bottom:12px">安装指引</div>
+    <div id="installModalBody" style="font-size:14px;line-height:2;color:var(--text)"></div>
+    <div style="display:flex;gap:10px;margin-top:20px;flex-wrap:wrap">
+      <button class="btn" type="button" onclick="copySiteLink(true)">复制网址</button>
+      <button class="btn" type="button" onclick="closeInstallModal()" style="background:transparent;color:var(--text);border:1px solid var(--border-strong)">关闭</button>
+    </div>
+  </div>
+</div>
 </body>
 </html>
