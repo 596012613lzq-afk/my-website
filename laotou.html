@@ -112,7 +112,7 @@ footer a{color:#9db2ff}
       <h1>用<b>电脑</b>管你的<span>电视 / 机顶盒</span></h1>
       <p class="lead">装应用、卸应用、虚拟遥控、截图投屏、传文件、一键瘦身——以前要下载 APK 拷 U 盘、插电视、再翻文件管理器，现在开着电脑点几下就完事。对标开心电视助手，界面是浏览器，底层就是 adb。</p>
       <div class="btns">
-        <a class="btn btn-p" href="https://github.com/596012613lzq-afk/laotou-tv-assistant/raw/main/laotou-tv-assistant-v2.zip">⬇ 下载 v2 压缩包（46 KB）</a>
+        <a class="btn btn-p" href="https://github.com/596012613lzq-afk/laotou-tv-assistant/raw/main/laotou-tv-assistant-v3.zip">⬇ 下载 v3 压缩包（47 KB）</a>
         <a class="btn btn-g" href="https://github.com/596012613lzq-afk/laotou-tv-assistant" target="_blank" rel="noopener">查看源码</a>
       </div>
     </div>
@@ -123,7 +123,7 @@ footer a{color:#9db2ff}
     <h2>它能干什么</h2>
     <p class="sub">一个页面装下电视管理的全部日常操作</p>
     <div class="grid">
-      <div class="card"><div class="ico">🔌</div><b>一键无线连接</b><p>填 <code>IP:5555</code> 就连；扫局域网自动发现开了调试的设备；记住最近 8 台，服务一启动自动重连。</p></div>
+      <div class="card"><div class="ico">🔌</div><b>一键无线连接 + 自动重连</b><p>填 <code>IP:5555</code> 就连；扫局域网自动发现开了调试的设备。<b>盒子断电重启换了 IP 也能自己找回来</b>：离线时自动扫网段、重连新地址、清掉失效旧地址，界面上会提示「设备地址已自动更新」。</p></div>
       <div class="card"><div class="ico">📊</div><b>仪表台一眼看全</b><p>内存 / 存储双圆环、温度、负载、运行时长、前台应用。温度 ≥65℃ 自动标红报警。</p></div>
       <div class="card"><div class="ico">🧩</div><b>应用管理带图标</b><p>中文名称 + 版本 + 包名 + 系统/第三方标记，图标全都在。启动、导出 APK、强停、清数据、批量卸载。</p></div>
       <div class="card"><div class="ico">🎮</div><b>虚拟遥控</b><p>方向、确定、返回、主页、菜单、音量、电源，按住方向键/音量键连续发；电脑键盘方向键也能控。</p></div>
@@ -154,7 +154,7 @@ footer a{color:#9db2ff}
       <div class="step"><b>填 IP 连上去</b><p>顶部填 <code>192.168.x.x</code>（端口默认 5555）→ 点「连接」，往下就能装应用、遥控、截图了。</p></div>
     </div>
     <div class="note" style="margin-top:18px">
-      <b>需要 adb：</b>压缩包里不含 adb，请自备一份放在 <code>D:\QtScrcpy\adb.exe</code> 或 <code>C:\platform-tools\adb.exe</code>，也可以装进系统 PATH。工具会自动按这个顺序找。
+      <b>需要 adb：</b>压缩包里不含 adb，请自备一份 Google 官方 <code>platform-tools</code>，放在 <code>C:\platform-tools\adb.exe</code>，或者装进系统 PATH。工具会自动找，<b>不再依赖 QtScrcpy</b>。
     </div>
   </section>
 
@@ -175,6 +175,9 @@ footer a{color:#9db2ff}
 
   <section style="padding-top:0">
     <div class="note">
+      <b>更新记录 · v3</b>：① <b>设备自动重连</b>——盒子断电重启后 DHCP 换了 IP（实测从 192.168.5.14 变成 .15），离线时自动扫网段找回新地址，界面提示「设备地址已自动更新」，旧地址自动清掉；② 去掉 QtScrcpy 依赖，adb 只用官方 platform-tools；③ 界面里「外部投屏」按钮换成「自动找设备」，「流畅模式」移除（这台盒子物理上只有 1 帧/秒，留给取景）；④ 局域网端口固定从 8777 起。
+    </div>
+    <div class="note" style="margin-top:12px">
       <b>更新记录 · v2</b>：① 仪表台加温度/存储告警；② 图标补全改成后台进程，页面不再卡死；③ 遥控方向键/音量键支持按住连发；④ 新增一键瘦身，显示清理前后空间；⑤ 上架 GitHub，提供整包下载。
     </div>
   </section>
