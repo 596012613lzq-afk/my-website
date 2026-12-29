@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>老头电视助手 · 用电脑管电视</title>
+<meta name="description" content="老头电视助手：Windows 本地运行的电电视机盒管理工具，一键无线连接、装应用、虚拟遥控、截图、传文件，对标开心电视助手。">
+<link rel="icon" href="/favicon.ico">
+<style>
+:root{
+  --bg:#0b0e14;--bg2:#11151d;--card:#151a24;--line:rgba(255,255,255,.08);
+  --txt:#e8ecf4;--dim:#9aa4b8;--acc:#5b7cfa;--acc2:#8b5cf6;--ok:#2bd97b;--warn:#ffb020;
+}
+*{box-sizing:border-box}
+body{margin:0;background:
+  radial-gradient(1000px 600px at 80% -10%,rgba(91,124,250,.18),transparent 60%),
+  radial-gradient(800px 500px at -10% 20%,rgba(139,92,246,.14),transparent 60%),
+  var(--bg);
+  color:var(--txt);font:16px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+  -webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+/* 顶部条 */
+.topbar{display:flex;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid var(--line);position:sticky;top:0;
+  background:rgba(11,14,20,.82);backdrop-filter:blur(12px);z-index:9}
+.logo{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-weight:700;
+  background:linear-gradient(135deg,var(--acc),var(--acc2));color:#fff;font-size:17px}
+.brand{font-weight:600;letter-spacing:.3px}
+.brand small{color:var(--dim);font-weight:400;margin-left:6px}
+.topbar nav{margin-left:auto;display:flex;gap:18px;font-size:14px;color:var(--dim)}
+.topbar nav a:hover{color:var(--txt)}
+/* Hero */
+.hero{padding:64px 0 44px;display:grid;grid-template-columns:1.15fr .85fr;gap:36px;align-items:center}
+.tag{display:inline-block;font-size:12.5px;color:var(--acc);border:1px solid rgba(91,124,250,.4);
+  background:rgba(91,124,250,.1);padding:4px 10px;border-radius:999px;margin-bottom:16px}
+h1{font-size:42px;line-height:1.2;margin:0 0 14px;letter-spacing:.5px}
+h1 span{background:linear-gradient(90deg,#7f9cff,#b78cff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{color:var(--dim);font-size:16.5px;margin:0 0 26px;max-width:34em}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 20px;border-radius:11px;font-size:15px;font-weight:600;
+  border:1px solid var(--line);transition:.18s}
+.btn-p{background:linear-gradient(135deg,var(--acc),var(--acc2));border:0;box-shadow:0 8px 22px rgba(91,124,250,.28)}
+.btn-p:hover{transform:translateY(-1px);box-shadow:0 10px 26px rgba(91,124,250,.4)}
+.btn-g{background:var(--card);color:var(--dim)}
+.btn-g:hover{color:var(--txt);border-color:rgba(255,255,255,.2)}
+.hero-card{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;
+  box-shadow:0 24px 60px rgba(0,0,0,.45)}
+.hero-card img{display:block;width:100%}
+/* 通用段落 */
+section{padding:44px 0}
+h2{font-size:23px;margin:0 0 6px;display:flex;align-items:center;gap:10px}
+h2::before{content:"";width:4px;height:20px;border-radius:2px;background:linear-gradient(180deg,var(--acc),var(--acc2))}
+.sub{color:var(--dim);font-size:14.5px;margin:0 0 26px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 18px 16px;transition:.18s}
+.card:hover{transform:translateY(-2px);border-color:rgba(91,124,250,.45)}
+.card .ico{font-size:20px;margin-bottom:8px}
+.card b{display:block;font-size:15.5px;margin-bottom:4px}
+.card p{margin:0;color:var(--dim);font-size:13.6px;line-height:1.65}
+/* 截图 */
+.shots{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.shot{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.shot img{display:block;width:100%;cursor:zoom-in}
+.shot span{display:block;padding:10px 12px;font-size:13px;color:var(--dim);border-top:1px solid var(--line)}
+/* 步骤 */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;counter-reset:s}
+.step{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;position:relative}
+.step::before{counter-increment:s;content:counter(s);position:absolute;right:14px;top:10px;font-size:34px;font-weight:800;
+  color:rgba(91,124,250,.16)}
+.step b{display:block;margin-bottom:6px}
+.step p{margin:0;color:var(--dim);font-size:13.6px}
+code{background:rgba(255,255,255,.07);padding:2px 6px;border-radius:6px;font-size:13px;
+  font-family:ui-monospace,SFMono-Regular,Consolas,monospace}
+/* 提示块 */
+.note{background:rgba(91,124,250,.08);border:1px solid rgba(91,124,250,.3);border-radius:14px;padding:16px 18px;
+  color:#cfd8ea;font-size:14px}
+.note b{color:#fff}
+details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:10px}
+summary{cursor:pointer;font-weight:600;font-size:14.8px}
+details p{color:var(--dim);font-size:14px;margin:10px 0 0}
+footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--dim);font-size:13.5px;text-align:center}
+footer a{color:#9db2ff}
+@media(max-width:860px){
+  .hero{grid-template-columns:1fr;padding:40px 0 28px}
+  h1{font-size:32px}
+  .grid,.shots,.steps{grid-template-columns:1fr}
+  .topbar nav{display:none}
+}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap" style="display:flex;align-items:center;gap:12px;width:100%">
+    <div class="logo">老</div>
+    <div class="brand">老头电视助手<small>by 老头</small></div>
+    <nav>
+      <a href="#feat">功能</a>
+      <a href="#shots">界面</a>
+      <a href="#start">上手</a>
+      <a href="#faq">疑问</a>
+      <a href="https://github.com/596012613lzq-afk/laotou-tv-assistant" target="_blank" rel="noopener">GitHub</a>
+    </nav>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <div class="hero">
+    <div>
+      <span class="tag">Windows 本地工具 · 零依赖 · 数据不出内网</span>
+      <h1>用<b>电脑</b>管你的<span>电视 / 机顶盒</span></h1>
+      <p class="lead">装应用、卸应用、虚拟遥控、截图投屏、传文件、一键瘦身——以前要下载 APK 拷 U 盘、插电视、再翻文件管理器，现在开着电脑点几下就完事。对标开心电视助手，界面是浏览器，底层就是 adb。</p>
+      <div class="btns">
+        <a class="btn btn-p" href="https://github.com/596012613lzq-afk/laotou-tv-assistant/raw/main/laotou-tv-assistant-v2.zip">⬇ 下载 v2 压缩包（46 KB）</a>
+        <a class="btn btn-g" href="https://github.com/596012613lzq-afk/laotou-tv-assistant" target="_blank" rel="noopener">查看源码</a>
+      </div>
+    </div>
+    <div class="hero-card"><img src="/laotou/shot-dash.jpg" alt="老头电视助手 仪表台"></div>
+  </div>
+
+  <section id="feat">
+    <h2>它能干什么</h2>
+    <p class="sub">一个页面装下电视管理的全部日常操作</p>
+    <div class="grid">
+      <div class="card"><div class="ico">🔌</div><b>一键无线连接</b><p>填 <code>IP:5555</code> 就连；扫局域网自动发现开了调试的设备；记住最近 8 台，服务一启动自动重连。</p></div>
+      <div class="card"><div class="ico">📊</div><b>仪表台一眼看全</b><p>内存 / 存储双圆环、温度、负载、运行时长、前台应用。温度 ≥65℃ 自动标红报警。</p></div>
+      <div class="card"><div class="ico">🧩</div><b>应用管理带图标</b><p>中文名称 + 版本 + 包名 + 系统/第三方标记，图标全都在。启动、导出 APK、强停、清数据、批量卸载。</p></div>
+      <div class="card"><div class="ico">🎮</div><b>虚拟遥控</b><p>方向、确定、返回、主页、菜单、音量、电源，按住方向键/音量键连续发；电脑键盘方向键也能控。</p></div>
+      <div class="card"><div class="ico">📷</div><b>截图与取景</b><p>一键抓当前画面，页面里直接看盒子画面（约 1 秒一帧），带遥控条，可全屏。</p></div>
+      <div class="card"><div class="ico">🧹</div><b>一键瘦身</b><p>清缓存、清残留、杀后台，还告诉你清前清后各剩多少空间。存储 ≥85% 圆环变红提醒。</p></div>
+      <div class="card"><div class="ico">📦</div><b>装 APK / 传文件</b><p>拖进来多选批量安装；也可上传到 <code>/sdcard/Download/</code>、列目录、下载任意路径文件。</p></div>
+      <div class="card"><div class="ico">💻</div><b>ADB 命令随便写</b><p>常驻 shell，命令几十毫秒返回，高级操作不用另开窗口。</p></div>
+      <div class="card"><div class="ico">📱</div><b>手机也能开</b><p>点「手机访问」给出内网地址，手机浏览器直接管电视；托盘常驻、开机自启。</p></div>
+    </div>
+  </section>
+
+  <section id="shots">
+    <h2>长这样</h2>
+    <p class="sub">深色界面，左边导航右边干活，鼠标键盘都能用</p>
+    <div class="shots">
+      <div class="shot"><a href="/laotou/shot-dash.jpg" target="_blank"><img src="/laotou/shot-dash.jpg" alt="仪表台"></a><span>仪表台：设备状态、内存存储、快捷操作、实时画面</span></div>
+      <div class="shot"><a href="/laotou/shot-apps.jpg" target="_blank"><img src="/laotou/shot-apps.jpg" alt="应用管理"></a><span>应用管理：图标、中文名、版本，逐个启动/清数据/卸载</span></div>
+      <div class="shot"><a href="/laotou/shot-remote.jpg" target="_blank"><img src="/laotou/shot-remote.jpg" alt="虚拟遥控"></a><span>虚拟遥控：方向键 + 快捷键，可向电视输入框发文字</span></div>
+    </div>
+  </section>
+
+  <section id="start">
+    <h2>三步上手</h2>
+    <p class="sub">不用装 Python，也不用装 QtScrcpy</p>
+    <div class="steps">
+      <div class="step"><b>开电视的调试</b><p>设置 → 关于 → 连点版本号 → 开发者选项 → 打开「USB 调试 / 网络调试」，记下电视的 IP。</p></div>
+      <div class="step"><b>解压点启动</b><p>解压压缩包，双击 <code>启动.bat</code>，浏览器自动打开 <code>http://127.0.0.1:8770</code>。</p></div>
+      <div class="step"><b>填 IP 连上去</b><p>顶部填 <code>192.168.x.x</code>（端口默认 5555）→ 点「连接」，往下就能装应用、遥控、截图了。</p></div>
+    </div>
+    <div class="note" style="margin-top:18px">
+      <b>需要 adb：</b>压缩包里不含 adb，请自备一份放在 <code>D:\QtScrcpy\adb.exe</code> 或 <code>C:\platform-tools\adb.exe</code>，也可以装进系统 PATH。工具会自动按这个顺序找。
+    </div>
+  </section>
+
+  <section id="faq">
+    <h2>常见疑问</h2>
+    <p class="sub">都是踩过的坑，先看这里能省不少时间</p>
+    <details><summary>为什么投屏只有一秒一帧，不能像手机投屏那样流畅？</summary>
+      <p>不是软件懒。很多电视盒子播放视频走的是<b>硬件视频层（overlay）</b>，系统自带的录屏接口（scrcpy、screenrecord）只能采到合成层，拿到的是<b>黑屏</b>；唯一能读到真实画面的只有系统截图 screencap，而这台盒子截一次就要约 0.9 秒，所以 1 帧/秒是这台机器的物理上限。想真正流畅只能上 HDMI 采集卡。工具检测到投屏拿不到画面会自动退回取景模式，不会让你盯着黑屏。</p></details>
+    <details><summary>应用图标有的是空白？</summary>
+      <p>图标是从每个应用的安装包（APK）里现取的，会缓存到 <code>icons\</code> 目录。第一次连上设备点「补全图标」，后台会逐个取，不卡页面；取不到的会记进 <code>icons\_skip.txt</code>，不会反复拉取浪费流量。</p></details>
+    <details><summary>卸载会不会把电视搞坏？</summary>
+      <p>默认是 <code>--user 0</code> 级别卸载，只对当前用户移除，不动系统分区，恢复出厂就能复原。系统关键应用建议用「禁用」而不是卸载。</p></details>
+    <details><summary>安全吗？会不会把数据传到网上？</summary>
+      <p>纯本地运行，服务只监听本机 8770（手机访问才开内网中转端口），没有任何云端上传，也没有账号体系。<b>正因为没有鉴权，只建议在自己信任的内网用</b>，别把端口映射到公网。</p></details>
+    <details><summary>为什么点了一下按钮界面像卡住？</summary>
+      <p>服务是单线程的，装 APK、备份这类长任务会把页面占住，跑完就恢复；取图标已经改成独立进程，不再卡。遇到「服务器未响应」刷新一下即可。</p></details>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="note">
+      <b>更新记录 · v2</b>：① 仪表台加温度/存储告警；② 图标补全改成后台进程，页面不再卡死；③ 遥控方向键/音量键支持按住连发；④ 新增一键瘦身，显示清理前后空间；⑤ 上架 GitHub，提供整包下载。
+    </div>
+  </section>
+
+</div>
+
+<footer>
+  <div class="wrap">
+    老头电视助手 · 自用工具，顺手分享了 · <a href="/">回老头的小站</a> · <a href="https://github.com/596012613lzq-afk/laotou-tv-assistant" target="_blank" rel="noopener">GitHub 仓库</a>
+  </div>
+</footer>
+
+</body>
+</html>
