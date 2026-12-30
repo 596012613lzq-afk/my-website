@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>为了不给电视插U盘，我写了套用电脑管机顶盒的工具 · 老头的小站</title>
+<meta name="description" content="一个纯 PowerShell 的盒子管理工具，以及踩进去的四个坑：投屏只有1帧/秒、盒子随机MAC、存储99%、应用自己跳出来。">
+<link rel="canonical" href="https://laotou.is-a.dev/blog/pc-manage-tv-box/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="为了不给电视插U盘，我写了套用电脑管机顶盒的工具">
+<meta property="og:description" content="一个纯 PowerShell 的盒子管理工具，以及踩进去的四个坑：投屏只有1帧/秒、盒子随机MAC、存储99%、应用自己跳出来。">
+<meta property="og:image" content="https://laotou.is-a.dev/og-image.jpg">
+<meta property="og:url" content="https://laotou.is-a.dev/blog/pc-manage-tv-box/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" type="application/rss+xml" title="老头的小站 · 博客" href="https://laotou.is-a.dev/rss.xml">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="manifest" href="/manifest.json">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"为了不给电视插U盘，我写了套用电脑管机顶盒的工具","description":"一个纯 PowerShell 的盒子管理工具，以及踩进去的四个坑：投屏只有1帧/秒、盒子随机MAC、存储99%、应用自己跳出来。","datePublished":"2026-12-30","dateModified":"2026-12-30","inLanguage":"zh-CN","mainEntityOfPage":{"@type":"WebPage","@id":"https://laotou.is-a.dev/blog/pc-manage-tv-box/"},"author":{"@type":"Person","name":"老头","url":"https://laotou.is-a.dev/"},"publisher":{"@type":"Person","name":"老头","url":"https://laotou.is-a.dev/"},"image":"https://laotou.is-a.dev/og-image.jpg","keywords":"折腾"}</script>
+<style>:root{--bg:#0a0e17;--card:#141d30;--text:#e6edf7;--muted:#8fa3bf;--accent:#00d4ff;--border:rgba(255,255,255,.08);--code-bg:#0d1524}
+@media (prefers-color-scheme:light){:root{--bg:#f5f7fb;--card:#fff;--text:#16202f;--muted:#5b6b82;--accent:#0b7fd4;--border:rgba(0,0,0,.08);--code-bg:#f0f4fa}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.85;-webkit-font-smoothing:antialiased}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1080px;margin:0 auto;padding:30px 20px 60px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:26px;font-size:14px;flex-wrap:wrap}
+.brand{font-size:18px;font-weight:700}
+.brand span{color:var(--accent)}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 240px;gap:34px;align-items:start}
+@media(max-width:860px){.layout{grid-template-columns:1fr}}
+h1{font-size:27px;line-height:1.45;margin:0 0 10px}
+.meta{color:var(--muted);font-size:13px;margin-bottom:24px;display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.tag{background:rgba(0,212,255,.12);color:var(--accent);border-radius:999px;padding:1px 9px}
+article{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:26px 24px}
+article h1,article h2{font-size:20px;margin:28px 0 10px}
+article h3{font-size:17px;margin:22px 0 8px}
+article h1:first-child{margin-top:0}
+article p{margin:0 0 14px}
+article ul,article ol{margin:0 0 14px;padding-left:22px}
+article li{margin:4px 0}
+article img{max-width:100%;height:auto;border-radius:10px}
+article blockquote{margin:0 0 14px;padding:8px 14px;border-left:3px solid var(--accent);background:rgba(0,212,255,.06);color:var(--muted);border-radius:0 8px 8px 0}
+article code{background:var(--code-bg);border:1px solid var(--border);border-radius:6px;padding:1px 6px;font-size:.92em;font-family:ui-monospace,SFMono-Regular,Consolas,monospace}
+article pre{background:var(--code-bg);border:1px solid var(--border);border-radius:10px;padding:14px 16px;overflow:auto;margin:0 0 16px}
+article pre code{background:none;border:0;padding:0;font-size:13px;line-height:1.6}
+article table{border-collapse:collapse;width:100%;margin:0 0 16px;font-size:14px}
+article th,article td{border:1px solid var(--border);padding:8px 10px;text-align:left}
+article hr{border:0;border-top:1px solid var(--border);margin:26px 0}
+.toc{position:sticky;top:24px;border:1px solid var(--border);border-radius:14px;padding:14px 16px;background:var(--card);font-size:13px}
+.toc h2{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 10px;font-weight:600}
+.toc ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.toc a{color:var(--muted)}
+.toc a:hover{color:var(--accent)}
+.toc .lv3{padding-left:12px;font-size:12.5px}
+@media(max-width:860px){.toc{position:static;margin-bottom:8px}}
+.pager{display:flex;justify-content:space-between;gap:14px;margin-top:26px;font-size:14px;flex-wrap:wrap}
+.pager a{display:block;flex:1;min-width:200px;border:1px solid var(--border);border-radius:12px;padding:12px 14px;background:var(--card);color:var(--text)}
+.pager a:hover{border-color:rgba(0,212,255,.35);text-decoration:none}
+.pager small{display:block;color:var(--muted);font-size:12px;margin-bottom:4px}
+.disclaimer{margin-top:30px;font-size:12.5px;color:var(--muted);line-height:1.8;border-top:1px solid var(--border);padding-top:16px}
+footer{margin-top:36px;padding-top:18px;border-top:1px solid var(--border);color:var(--muted);font-size:13px;text-align:center}
+footer a{color:var(--muted)}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.001ms!important;transition-duration:.001ms!important}html{scroll-behavior:auto}}</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div class="brand">老头<span>的小站</span></div>
+    <div><a href="/blog/">← 全部文章</a> · <a href="/">回主页</a> · <a href="/rss.xml">RSS</a></div>
+  </div>
+
+  <div class="layout">
+    <main>
+      <h1>为了不给电视插U盘，我写了套用电脑管机顶盒的工具</h1>
+      <div class="meta">
+        <span>🗓 2026-12-30</span>
+        <span class="tag">折腾</span>
+        <span>约 8 分钟读完</span>
+      </div>
+
+      <article>
+<p>家里那台电视盒子，装个应用得这么干：电脑下载 APK → 拷 U 盘 → U 盘插电视 → 打开文件管理器 → 找到文件 → 点安装 → 遥控器一个字母一个字母输账号。卸个应用、清个缓存、看看还剩多少空间，全靠遥控器一层层翻菜单。</p>
+<p>我烦了。于是花几个周末，写了套「老头电视助手」：电脑上开着，浏览器点几下，电视上的事就办完了。</p>
+<h2 id="现在它能干什么">现在它能干什么</h2>
+<ul><li><strong>无线连接</strong>：填 <code>IP:5555</code> 就连上，还能扫局域网自动找开了调试的设备</li><li><strong>仪表台</strong>：内存、存储双圆环，温度、负载、前台应用一眼看全，超过 65℃ 标红</li><li><strong>应用管理</strong>：中文名、版本、图标全有，能启动、导出 APK、强停、清数据、批量卸载，还能<strong>禁用/启用</strong></li><li><strong>虚拟遥控</strong>：方向、确定、返回、主页、音量，按住连发，电脑键盘也能控</li><li><strong>截图与取景</strong>：一键抓画面，页面里直接看盒子在播什么</li><li><strong>一键瘦身</strong>：清缓存、杀后台，告诉你清前清后各剩多少</li><li><strong>传文件、装 APK</strong>：拖进来批量装</li><li><strong>ADB 命令</strong>：常驻 shell，几十毫秒返回</li><li><strong>手机也能开</strong>：同一个页面，手机浏览器打开内网地址就行</li></ul>
+<p><img src="/laotou/shot-dash.jpg" alt="仪表台" loading="lazy" decoding="async"></p>
+<p>技术上没什么玄学：一个本地 HTTP 服务，把 adb 包了一层，前端就是一个 HTML 页面。</p>
+<h2 id="为什么用-powershell-写">为什么用 PowerShell 写</h2>
+<p>最开始我用 Python 写的，<code>server.py</code>，一百多行就起来了。后来改成 PowerShell，理由很土：<strong>这台 Windows 机器上 PowerShell 永远在，Python 不一定在</strong>。别人下载我的包，不该先让他去装个 Python。</p>
+<p>代价是所有字符串拼接、进程调用都得自己小心，改完必须检查文件编码（带 BOM 的 UTF-8），否则中文全变乱码——这个坑我踩了不止一次。</p>
+<h2 id="坑一-投屏只有一秒一帧-这是物理上限">坑一：投屏只有一秒一帧，这是物理上限</h2>
+<p>我一开始想得很美：接个 scrcpy，电脑上实时看盒子画面，顺便当遥控。</p>
+<p>结果：黑屏。不是软件坏了，是这类盒子播视频走的是<strong>硬件视频层（overlay）</strong>，录屏接口只能采到合成层，视频那一层根本采不到。而且不少视频应用还加了 <code>FLAG_SECURE</code>，连截图都禁止。</p>
+<p>唯一能拿到真实画面的是系统截图 <code>screencap</code>，我用它测了一下：<strong>这台盒子截一张要 0.9 秒左右</strong>。也就是说 1 帧/秒是这台机器的天花板，不是我偷懒。</p>
+<p>我试过 QtScrcpy（一个很成熟的投屏软件），一样黑屏。想真正流畅只有一个办法：<strong>上 HDMI 采集卡</strong>，从硬件出口抓画面。软件这条路走不通，我就认了，把「投屏」改叫「取景」，老实写清楚一秒一帧。</p>
+<h2 id="坑二-盒子每次联网都换-mac-地址">坑二：盒子每次联网都换 MAC 地址</h2>
+<p>有次盒子断电重启，助手连不上了。一查，IP 从 <code>192.168.5.14</code> 变成了 <code>.15</code>，DHCP 重新分的。</p>
+<p>这好办，去路由器上做个静态 IP 绑定就行了。我登录那台中兴 AX3000T，在「接入设备」里把盒子绑了固定地址，页面显示「已绑定」，成了。</p>
+<p>第二天，又连不上。IP 变成 <code>.19</code> 了。</p>
+<p>再看 MAC：昨天是 <code>ee:3c:ea:c5:43:db</code>，今天是 <code>06:4c:20:b0:bc:11</code>。<strong>这盒子的网卡 MAC 每次联网都随机生成</strong>，按 MAC 做的绑定永远对不上。难怪路由器一脸无辜，它绑的那台「设备」压根不存在了。</p>
+<p>所以正路只有一条：不指望地址固定，让工具自己去找。我在服务端加了三个函数：</p>
+<ol><li>先看有没有在线设备，有就直接用；</li><li>没有就扫一遍局域网（对 5555 端口并发探测），逐个 <code>adb connect</code>；</li><li>连上之后把旧地址从记忆里清掉，界面提示「设备地址已自动更新」。</li></ol>
+<p>实测：手动 <code>adb disconnect</code> 之后，<strong>2.9 秒找回</strong>；盒子重启那种最坏情况，8 秒左右。现在断电重启不用管了，打开页面它自己好了。</p>
+<h2 id="坑三-存储-99-删完还是-99">坑三：存储 99%，删完还是 99%</h2>
+<p>有天助手报存储 99%，盒子只剩 48MB，什么都装不进去。</p>
+<p>进去翻：<code>/data/media/0/titan-kuying.coowey.tv.com</code> 这一个目录占了 <strong>882MB</strong>——那是酷影TV 的边下边播缓冲，几十个 50MB 的碎片文件，边看边写，从来不删。加上 <code>/data/app</code>、<code>/data/user_de</code>，一共 2.8G 的盘子塞得满满当当。</p>
+<p>我把缓冲清了，又把两个早就装好的安装包删了，<code>/data/media/0</code> 从 970MB 降到 57MB。</p>
+<p>然后 <code>df</code> 一看：<strong>还是 99%</strong>。</p>
+<p>这就不对劲了。我造了个 100MB 的测试文件写进去，<code>df</code> 立刻少 100MB；删掉，立刻回来——说明删除回收是正常的。查 <code>find /proc/*/fd -lname &quot;*deleted*&quot;</code>，查不到谁攥着这些块；<code>getenforce</code> 是 Permissive，也不是 SELinux 拦着。</p>
+<p>结论：文件删了，但块还被底层的媒体服务握着，<strong>得重启才真的还回来</strong>。</p>
+<p>我跟自己确认了一遍没有正在录的东西，重启盒子。75 秒后重新扫到它，<code>df -h /data</code>：<strong>1.8G 用了，960M 可用，67%</strong>。这才干净。</p>
+<p>这也成了我后来加「一键瘦身」和存储告警的原因——这盒子的存储是会被偷偷吃掉的。</p>
+<h2 id="坑四-电视家自己会跳出来">坑四：电视家自己会跳出来</h2>
+<p>盒子重启之后，电视不是停在桌面，而是直接弹进了「电视家」。家里老人一看就懵，也不知道怎么退出来。</p>
+<p>我第一反应是有开机自启。查 <code>dumpsys package</code>，这应用只有 <code>RECEIVE_BOOT_COMPLETED</code> 权限，<strong>没有 BOOT_COMPLETED 的 intent filter</strong>；<code>persist.sys.boot.app</code> 是空的；<code>settings</code> 里也没有相关项。也就是说它没走常规自启通道，大概率是固件层面或者桌面推荐位拉起来的。</p>
+<p>不管它怎么起来的，办法有一个：<code>pm disable-user --user 0</code>。禁用之后，它不自启、不出现在桌面，但应用本体和它的数据都还在，随时能启用回来。</p>
+<p>光我自己会敲命令没用，家里人得能自己开关。于是给助手加了一个按钮：应用管理里每一行都有「禁用/启用」，点禁用先问一句「确定？」，确认后执行；想看了点启用，几秒后桌面图标就回来。电视家现在就是禁用状态，断电重启也不会复活。</p>
+<p><img src="/laotou/shot-apps.jpg" alt="应用管理" loading="lazy" decoding="async"></p>
+<h2 id="界面上的取舍">界面上的取舍</h2>
+<ul><li>深色单页，左边导航右边干活，不用翻菜单</li><li>不引任何前端框架，一个 HTML 文件装下所有界面，断网也能用</li><li>长任务（装包、备份）会让页面等一会儿，因为服务是单线程的——这一点我在页面上写清楚了，不装神秘</li><li>顺手把包名过长导致按钮换行这种排版毛病也修了</li></ul>
+<h2 id="想试试的话">想试试的话</h2>
+<p>下载地址在 <a href="https://laotou.is-a.dev/laotou.html" target="_blank" rel="noopener">老头电视助手页面</a>，压缩包 47KB，解压双击 <code>启动.bat</code> 就行。</p>
+<p>有两点先说清楚：</p>
+<ol><li><strong>包里不带 adb</strong>，请你自备一份官方 platform-tools 放在 <code>C:\platform-tools\</code>，工具会自己找。</li><li><strong>没有账号、没有鉴权、没有云端</strong>，服务只监听本机，手机访问才开内网端口。别把端口映射到公网。</li></ol>
+<h2 id="最后几句实话">最后几句实话</h2>
+<p>这几个坑踩下来，最大的收获不是写出了什么，而是搞清楚了<strong>哪些事是物理上做不到的</strong>。</p>
+<p>投屏一秒一帧，不是代码问题，是盒子硬件出口就那样；MAC 每次变，做个静态绑定就是白费劲；文件删了空间没回来，也不是我命令敲错了。承认这些，然后把方案改成「能用的那种」，比硬顶着做一个看起来很牛但一直黑屏的功能强。</p>
+<p>工具现在自己够用，顺手分享出来。有同样烦恼的，拿去改。</p>
+      </article>
+
+      <div class="pager">
+        <a href="/blog/hello-blog/"><small>← 上一篇</small>博客开通了：这站现在能写文章了</a>
+        <span></span>
+      </div>
+
+      <div class="disclaimer">
+        本文由「老头的小站」原创，转载请注明出处与原文链接。文中观点仅为个人记录，不构成任何建议。
+      </div>
+    </main>
+    <nav class="toc" aria-label="文章目录"><h2>目录</h2><ol><li class="lv2"><a href="#现在它能干什么">现在它能干什么</a></li><li class="lv2"><a href="#为什么用-powershell-写">为什么用 PowerShell 写</a></li><li class="lv2"><a href="#坑一-投屏只有一秒一帧-这是物理上限">坑一：投屏只有一秒一帧，这是物理上限</a></li><li class="lv2"><a href="#坑二-盒子每次联网都换-mac-地址">坑二：盒子每次联网都换 MAC 地址</a></li><li class="lv2"><a href="#坑三-存储-99-删完还是-99">坑三：存储 99%，删完还是 99%</a></li><li class="lv2"><a href="#坑四-电视家自己会跳出来">坑四：电视家自己会跳出来</a></li><li class="lv2"><a href="#界面上的取舍">界面上的取舍</a></li><li class="lv2"><a href="#想试试的话">想试试的话</a></li><li class="lv2"><a href="#最后几句实话">最后几句实话</a></li></ol></nav>
+  </div>
+
+  <footer><a href="/">回主页</a> · <a href="/blog/">全部文章</a> · © 2026 老头的小站</footer>
+</div>
+</body>
+</html>
