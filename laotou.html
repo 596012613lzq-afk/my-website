@@ -112,7 +112,7 @@ footer a{color:#9db2ff}
       <h1>用<b>电脑</b>管你的<span>电视 / 机顶盒</span></h1>
       <p class="lead">装应用、卸应用、虚拟遥控、截图投屏、传文件、一键瘦身——以前要下载 APK 拷 U 盘、插电视、再翻文件管理器，现在开着电脑点几下就完事。对标开心电视助手，界面是浏览器，底层就是 adb。</p>
       <div class="btns">
-        <a class="btn btn-p" href="https://github.com/596012613lzq-afk/laotou-tv-assistant/raw/main/laotou-tv-assistant-v3.zip">⬇ 下载 v3 压缩包（47 KB）</a>
+        <a class="btn btn-p" href="https://github.com/596012613lzq-afk/laotou-tv-assistant/raw/main/laotou-tv-assistant-v3.1.zip">⬇ 下载 v3.1 压缩包（47 KB）</a>
         <a class="btn btn-g" href="https://github.com/596012613lzq-afk/laotou-tv-assistant" target="_blank" rel="noopener">查看源码</a>
       </div>
     </div>
@@ -175,7 +175,7 @@ footer a{color:#9db2ff}
 
   <section style="padding-top:0">
     <div class="note">
-      <b>更新记录 · v3</b>：① <b>设备自动重连</b>——盒子断电重启后 DHCP 换了 IP（实测从 192.168.5.14 变成 .15），离线时自动扫网段找回新地址，界面提示「设备地址已自动更新」，旧地址自动清掉；② 去掉 QtScrcpy 依赖，adb 只用官方 platform-tools；③ 界面里「外部投屏」按钮换成「自动找设备」，「流畅模式」移除（这台盒子物理上只有 1 帧/秒，留给取景）；④ 局域网端口固定从 8777 起。
+      <b>更新记录 · v3.1</b>：① 应用管理每个应用多了「禁用 / 启用」——点禁用就把应用安全地关进黑屋（<code>pm disable-user</code>），<b>不再自启、不出现在电视桌面</b>，想看时点「启用」立刻回来（适合电视家那种自己会跳出来的应用，断电重启也不会复活）；② 应用列表包名过长不再撑成竖排，改为单行省略，按钮固定一行；③ 安装包更新为 v3.1（47,514 字节）。<br><br>      <b>更新记录 · v3</b>：① <b>设备自动重连</b>——盒子断电重启后 DHCP 换了 IP（实测从 192.168.5.14 变成 .15），离线时自动扫网段找回新地址，界面提示「设备地址已自动更新」，旧地址自动清掉；② 去掉 QtScrcpy 依赖，adb 只用官方 platform-tools；③ 界面里「外部投屏」按钮换成「自动找设备」，「流畅模式」移除（这台盒子物理上只有 1 帧/秒，留给取景）；④ 局域网端口固定从 8777 起。
     </div>
     <div class="note" style="margin-top:12px">
       <b>更新记录 · v2</b>：① 仪表台加温度/存储告警；② 图标补全改成后台进程，页面不再卡死；③ 遥控方向键/音量键支持按住连发；④ 新增一键瘦身，显示清理前后空间；⑤ 上架 GitHub，提供整包下载。
