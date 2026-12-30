@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>老头电视 · IPTV 播放源</title>
+<meta name="description" content="老头电视助手配套的 IPTV 播放源清单：老头精选、国内频道、中文频道、全量全部国家，可直接复制地址导入 TCL 浏览器或任意支持 M3U 的播放器。">
+<link rel="icon" href="/favicon.ico">
+<style>
+:root{
+  --bg:#0b0e14;--bg2:#11151d;--card:#151a24;--line:rgba(255,255,255,.08);
+  --txt:#e8ecf4;--dim:#9aa4b8;--acc:#5b7cfa;--acc2:#8b5cf6;--ok:#2bd97b;--warn:#ffb020;
+}
+*{box-sizing:border-box}
+body{margin:0;background:
+  radial-gradient(1000px 600px at 80% -10%,rgba(91,124,250,.18),transparent 60%),
+  radial-gradient(800px 500px at -10% 20%,rgba(139,92,246,.14),transparent 60%),
+  var(--bg);
+  color:var(--txt);font:16px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+  -webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+.topbar{display:flex;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid var(--line);position:sticky;top:0;
+  background:rgba(11,14,20,.82);backdrop-filter:blur(12px);z-index:9}
+.logo{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-weight:700;
+  background:linear-gradient(135deg,var(--acc),var(--acc2));color:#fff;font-size:17px}
+.brand{font-weight:600;letter-spacing:.3px}
+.brand small{color:var(--dim);font-weight:400;margin-left:6px}
+.topbar nav{margin-left:auto;display:flex;gap:18px;font-size:14px;color:var(--dim)}
+.topbar nav a:hover{color:var(--txt)}
+.hero{padding:52px 0 30px}
+.tag{display:inline-block;font-size:12.5px;color:var(--acc);border:1px solid rgba(91,124,250,.4);
+  background:rgba(91,124,250,.1);padding:4px 10px;border-radius:999px;margin-bottom:16px}
+h1{font-size:38px;line-height:1.25;margin:0 0 14px;letter-spacing:.5px}
+h1 span{background:linear-gradient(90deg,#7f9cff,#b78cff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{color:var(--dim);font-size:16px;margin:0;max-width:38em}
+section{padding:34px 0}
+h2{font-size:22px;margin:0 0 6px;display:flex;align-items:center;gap:10px}
+h2::before{content:"";width:4px;height:20px;border-radius:2px;background:linear-gradient(180deg,var(--acc),var(--acc2))}
+.sub{color:var(--dim);font-size:14.5px;margin:0 0 22px}
+
+/* 播放源卡片 */
+.list{display:grid;grid-template-columns:1fr;gap:14px}
+.src{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px 14px;transition:.18s}
+.src:hover{border-color:rgba(91,124,250,.45)}
+.src-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+.src-head b{font-size:16.5px}
+.meta{color:var(--dim);font-size:13.5px}
+.pill{font-size:12px;padding:2px 8px;border-radius:999px;border:1px solid rgba(91,124,250,.35);
+  background:rgba(91,124,250,.1);color:#9db2ff}
+.pill.g{color:#7ff0b0;border-color:rgba(43,217,123,.35);background:rgba(43,217,123,.1)}
+.url{display:flex;gap:8px;align-items:stretch;flex-wrap:wrap;margin-top:6px}
+.url code{flex:1 1 320px;min-width:0;background:rgba(255,255,255,.05);border:1px solid var(--line);
+  padding:9px 11px;border-radius:9px;font-size:13px;overflow:auto;white-space:nowrap;
+  font-family:ui-monospace,SFMono-Regular,Consolas,monospace}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:9px;font-size:13.5px;font-weight:600;
+  border:1px solid var(--line);background:var(--bg2);color:var(--txt);cursor:pointer;transition:.18s;white-space:nowrap}
+.btn:hover{border-color:rgba(255,255,255,.25);transform:translateY(-1px)}
+.btn-p{background:linear-gradient(135deg,var(--acc),var(--acc2));border:0}
+.btn.ok{background:rgba(43,217,123,.14);border-color:rgba(43,217,123,.45);color:#8ff2bd}
+.pre{margin:12px 0 0;display:none}
+.pre.show{display:block}
+.pre pre{margin:0;background:#0a0d13;border:1px solid var(--line);border-radius:10px;padding:12px 14px;
+  max-height:340px;overflow:auto;font-size:12.5px;line-height:1.6;color:#c8d2e6;
+  font-family:ui-monospace,SFMono-Regular,Consolas,monospace;white-space:pre}
+.pre .hint{color:var(--dim);font-size:12.5px;margin:8px 0 0}
+.note{background:rgba(91,124,250,.08);border:1px solid rgba(91,124,250,.3);border-radius:14px;padding:16px 18px;
+  color:#cfd8ea;font-size:14px}
+.note b{color:#fff}
+.warn{background:rgba(255,176,32,.09);border-color:rgba(255,176,32,.35);color:#ffe0ae}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px}
+.step{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;position:relative;counter-increment:s}
+.steps{counter-reset:s}
+.step::before{content:counter(s);position:absolute;right:14px;top:8px;font-size:32px;font-weight:800;color:rgba(91,124,250,.16)}
+.step b{display:block;margin-bottom:6px;font-size:15px}
+.step p{margin:0;color:var(--dim);font-size:13.6px;line-height:1.65}
+code{background:rgba(255,255,255,.07);padding:2px 6px;border-radius:6px;font-size:13px;
+  font-family:ui-monospace,SFMono-Regular,Consolas,monospace}
+footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--dim);font-size:13.5px;text-align:center}
+footer a{color:#9db2ff}
+#toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);opacity:0;pointer-events:none;
+  background:rgba(43,217,123,.16);border:1px solid rgba(43,217,123,.5);color:#d6ffe9;backdrop-filter:blur(8px);
+  padding:10px 18px;border-radius:999px;font-size:13.5px;transition:.24s;z-index:50}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:860px){
+  h1{font-size:30px}
+  .steps{grid-template-columns:1fr}
+  .topbar nav{display:none}
+  .url code{flex:1 1 100%}
+}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap" style="display:flex;align-items:center;gap:12px;width:100%">
+    <div class="logo">老</div>
+    <div class="brand">老头电视 · 播放源<small>iptv</small></div>
+    <nav>
+      <a href="#list">播放源</a>
+      <a href="#how">怎么用</a>
+      <a href="#faq">说明</a>
+      <a href="/laotou.html">电视助手</a>
+    </nav>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <div class="hero">
+    <span class="tag">M3U 播放列表 · 直接填进播放器就能看</span>
+    <h1>老头电视的<span>播放源</span></h1>
+    <p class="lead">下面这些地址是给<b>播放器</b>用的，不是网页。直接拿浏览器点开，只会弹一个空播放器或者一个下载框——因为服务器返回的类型是 <code>audio/x-mpegurl</code>，浏览器把它当成媒体播放列表了，文件本身是好的。想核对内容，用每张卡片上的「查看内容」按钮就行。</p>
+  </div>
+
+  <section id="list">
+    <h2>六个播放源</h2>
+    <p class="sub">点「复制地址」→ 粘到播放器的「M3U 网址 / 网络串流」里；点「查看内容」可以在网页里直接看前 200 行</p>
+    <div class="list" id="srcList"></div>
+  </section>
+
+  <section id="how">
+    <h2>怎么用</h2>
+    <p class="sub">电视上（TCL 浏览器）和电脑手机上的播放器，填法不一样</p>
+    <div class="steps">
+      <div class="step"><b>TCL 浏览器（电视）</b><p>打开 IPTV 播放器 →「添加新播放列表」→「输入 M3U 网址」→ 粘贴地址 → 确定。列表名自己起，比如 <code>laotou</code>。</p></div>
+      <div class="step"><b>电脑播放器</b><p>VLC：媒体 → 打开网络串流；PotPlayer：打开 → 打开 URL。粘地址回车即可，会按组分类列出频道。</p></div>
+      <div class="step"><b>手机</b><p>装个支持 M3U 的播放器（如 VLC、Televizo），把地址填进「添加播放列表」，不用在浏览器里点。手机浏览器打开这些地址一定是空白或下载。</p></div>
+    </div>
+  </section>
+
+  <section id="faq" style="padding-top:8px">
+    <div class="note">
+      <b>为什么浏览器打不开？</b> 不是链接坏了。GitHub Pages 给 <code>.m3u</code> 返回的内容类型是 <code>audio/x-mpegurl</code>，浏览器按「媒体播放列表」处理，于是只给一个没有画面源的播放器。电脑上想直接看文本，可以在地址栏前面加 <code>view-source:</code>。
+    </div>
+    <div class="note warn" style="margin-top:12px">
+      <b>关于能不能出画面：</b>「全量」和「中文频道」里的境外台大多托管在墙外，需要能连出去的代理才会出画面；「老头精选」是按国内直连实测筛过的，稳一些，但公共源随时间失效很正常，不是永久的。
+    </div>
+    <div class="note" style="margin-top:12px">
+      <b>来源：</b>频道数据取自 iptv-org 的公开列表（国内 / 中文 / 全量），「老头精选」是本地逐台实测后挑出来的。<b>只用于自用与备份</b>，版权归各频道方所有。
+    </div>
+  </section>
+
+</div>
+
+<footer>
+  <div class="wrap">
+    老头电视 · 播放源备份 · <a href="/">回老头的小站</a> · <a href="/laotou.html">老头电视助手</a> · <a href="/blog/pc-manage-tv-box/">开发记</a>
+  </div>
+</footer>
+
+<div id="toast">已复制</div>
+
+<script>
+var SOURCES = [
+  { name:'老头精选', file:'iptv-laotou.m3u', count:'22 台', size:'2.7 KB', note:'国内直连实测过的，最稳', tag:'推荐', cls:'g' },
+  { name:'老头精选 · 不用代理', file:'iptv-laotou-direct.m3u', count:'8 台', size:'1.1 KB', note:'不挂代理也能出画面的那几台' },
+  { name:'国内频道', file:'iptv-cn.m3u', count:'121 台', size:'34 KB', note:'iptv-org 中国区列表，中央台和各省卫视' },
+  { name:'精简 · 国内', file:'iptv-cn-slim.m3u', count:'132 条', size:'27 KB', note:'去掉重复和明显失效的国内源' },
+  { name:'中文频道', file:'iptv-zho.m3u', count:'178 台', size:'52 KB', note:'所有中文语言频道，含港澳台与海外华语台' },
+  { name:'全量 · 全部国家', file:'iptv-all.m3u', count:'9877 台', size:'2.4 MB', note:'全球所有国家，找冷门台用这个' }
+];
+
+var listEl = document.getElementById('srcList');
+var toast = document.getElementById('toast');
+var toastTimer = null;
+
+function showToast(msg){
+  toast.textContent = msg;
+  toast.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 1600);
+}
+
+function copyText(text, btn){
+  function done(){
+    var old = btn.textContent;
+    btn.textContent = '已复制';
+    btn.classList.add('ok');
+    showToast('地址已复制');
+    setTimeout(function(){ btn.textContent = old; btn.classList.remove('ok'); }, 1600);
+  }
+  if (navigator.clipboard && window.isSecureContext) {
+    navigator.clipboard.writeText(text).then(done).catch(function(){ fallback(); });
+  } else { fallback(); }
+  function fallback(){
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.top = '-1000px';
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); done(); }
+    catch (e) { showToast('复制失败，长按地址手动复制'); }
+    document.body.removeChild(ta);
+  }
+}
+
+function buildCard(s){
+  var url = '/' + s.file;
+  var full = location.origin + url;
+  var card = document.createElement('div');
+  card.className = 'src';
+  card.innerHTML =
+    '<div class="src-head"><b>' + s.name + '</b>' +
+      (s.tag ? '<span class="pill ' + (s.cls || '') + '">' + s.tag + '</span>' : '') +
+      '<span class="meta">' + s.count + ' · ' + s.size + '</span></div>' +
+    '<div class="meta">' + s.note + '</div>' +
+    '<div class="url"><code>' + full + '</code>' +
+      '<button class="btn btn-p copy">复制地址</button>' +
+      '<button class="btn view">查看内容</button></div>' +
+    '<div class="pre"><pre></pre><p class="hint"></p></div>';
+
+  card.querySelector('.copy').addEventListener('click', function(){ copyText(full, this); });
+
+  var viewBtn = card.querySelector('.view');
+  var preBox = card.querySelector('.pre');
+  var pre = preBox.querySelector('pre');
+  var hint = preBox.querySelector('.hint');
+  var loaded = false;
+
+  viewBtn.addEventListener('click', function(){
+    if (preBox.classList.contains('show')) { preBox.classList.remove('show'); viewBtn.textContent = '查看内容'; return; }
+    preBox.classList.add('show');
+    viewBtn.textContent = '收起内容';
+    if (loaded) return;
+    pre.textContent = '读取中…';
+    hint.textContent = '';
+    var ctrl = new AbortController();
+    var timer = setTimeout(function(){ ctrl.abort(); }, 25000);
+    fetch(url, { cache: 'no-store', signal: ctrl.signal })
+      .then(function(r){
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        return r.text();
+      })
+      .then(function(txt){
+        clearTimeout(timer);
+        var all = txt.split(/\r?\n/);
+        pre.textContent = all.slice(0, 200).join('\n');
+        hint.textContent = '共 ' + all.length + ' 行，这里显示前 200 行' + (txt.charAt(0) === '#' ? '（' + txt.split(/\r?\n/)[0] + '）' : '');
+        loaded = true;
+      })
+      .catch(function(err){
+        clearTimeout(timer);
+        pre.textContent = '';
+        hint.textContent = '取不到内容（' + (err && err.name === 'AbortError' ? '超时' : (err.message || '网络错误')) + '）。地址本身通常没问题，直接拿去播放器里试。';
+      });
+  });
+
+  return card;
+}
+
+SOURCES.forEach(function(s){ listEl.appendChild(buildCard(s)); });
+</script>
+</body>
+</html>
