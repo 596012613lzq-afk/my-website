@@ -40,8 +40,9 @@ h2::before{content:"";width:4px;height:20px;border-radius:2px;background:linear-
 .sub{color:var(--dim);font-size:14.5px;margin:0 0 22px}
 
 /* 播放源卡片 */
-.list{display:grid;grid-template-columns:1fr;gap:14px}
-.src{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px 14px;transition:.18s}
+.list{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+.src{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px 14px;transition:.18s;
+  min-width:0;max-width:100%;overflow:hidden}
 .src:hover{border-color:rgba(91,124,250,.45)}
 .src-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:8px}
 .src-head b{font-size:16.5px}
@@ -49,7 +50,7 @@ h2::before{content:"";width:4px;height:20px;border-radius:2px;background:linear-
 .pill{font-size:12px;padding:2px 8px;border-radius:999px;border:1px solid rgba(91,124,250,.35);
   background:rgba(91,124,250,.1);color:#9db2ff}
 .pill.g{color:#7ff0b0;border-color:rgba(43,217,123,.35);background:rgba(43,217,123,.1)}
-.url{display:flex;gap:8px;align-items:stretch;flex-wrap:wrap;margin-top:6px}
+.url{display:flex;gap:8px;align-items:stretch;flex-wrap:wrap;margin-top:6px;min-width:0}
 .url code{flex:1 1 320px;min-width:0;background:rgba(255,255,255,.05);border:1px solid var(--line);
   padding:9px 11px;border-radius:9px;font-size:13px;overflow:auto;white-space:nowrap;
   font-family:ui-monospace,SFMono-Regular,Consolas,monospace}
@@ -58,10 +59,10 @@ h2::before{content:"";width:4px;height:20px;border-radius:2px;background:linear-
 .btn:hover{border-color:rgba(255,255,255,.25);transform:translateY(-1px)}
 .btn-p{background:linear-gradient(135deg,var(--acc),var(--acc2));border:0}
 .btn.ok{background:rgba(43,217,123,.14);border-color:rgba(43,217,123,.45);color:#8ff2bd}
-.pre{margin:12px 0 0;display:none}
+.pre{margin:12px 0 0;display:none;min-width:0;max-width:100%}
 .pre.show{display:block}
 .pre pre{margin:0;background:#0a0d13;border:1px solid var(--line);border-radius:10px;padding:12px 14px;
-  max-height:340px;overflow:auto;font-size:12.5px;line-height:1.6;color:#c8d2e6;
+  max-width:100%;max-height:340px;overflow:auto;font-size:12.5px;line-height:1.6;color:#c8d2e6;
   font-family:ui-monospace,SFMono-Regular,Consolas,monospace;white-space:pre}
 .pre .hint{color:var(--dim);font-size:12.5px;margin:8px 0 0}
 .note{background:rgba(91,124,250,.08);border:1px solid rgba(91,124,250,.3);border-radius:14px;padding:16px 18px;
